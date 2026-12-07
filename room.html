@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      html.tpl-loading body {
+        opacity: 0;
+      }
+      body {
+        opacity: 1;
+        transition: opacity 0.3s ease;
+      }
+    </style>
+    <script>
+      document.documentElement.classList.add('tpl-loading');
+      window.__tplReveal = function () {
+        document.documentElement.classList.remove('tpl-loading');
+      };
+      setTimeout(function () {
+        window.__tplReveal && window.__tplReveal();
+      }, 3000);
+    </script>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta property="og:type" content="website" />
+    <title data-page-title>제주 하이맘 키즈 가족 펜션 실버 - 객실안내</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" type="text/css" href="styles/theme.css" />
+    <link rel="stylesheet" type="text/css" href="styles/reset.css" />
+    <link rel="stylesheet" type="text/css" href="styles/style.css" />
+    <link rel="stylesheet" type="text/css" href="styles/popup.css" />
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="//cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.css"
+    />
+    <!-- Open Graph Meta Tags for Social Media -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="제주 하이맘 키즈 가족 펜션 실버 - 객실안내" />
+  <meta property="og:description" content="제주 바다 앞 제주 하이맘 키즈 실버 펜션입니다. 유아용품이 완비된 이곳에서 사랑하는 아이들과 함께 제주여행을 즐겨보세요." />
+  <meta property="og:image" content="https://bookingplay-media.s3.amazonaws.com/item_images/2026/01/29/xbBHAXI9TL1Y.jpg" />
+  <meta property="og:url" content="https://queensbaypension.com" />
+
+  <!-- Twitter Card Meta Tags -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="제주 하이맘 키즈 가족 펜션 실버 - 객실안내" />
+  <meta name="twitter:description" content="제주 바다 앞 제주 하이맘 키즈 실버 펜션입니다. 유아용품이 완비된 이곳에서 사랑하는 아이들과 함께 제주여행을 즐겨보세요." />
+  <meta name="twitter:image" content="https://bookingplay-media.s3.amazonaws.com/item_images/2026/01/29/xbBHAXI9TL1Y.jpg" />
+  <meta name="naver-site-verification" content="6bfb17bb70b500498709a95eba8b336883c1a8d8" />
+  <meta name="google-site-verification" content="Lx9tA3mS50MpA8Gj9fJ3EfmKoum5GfNI38q4JCBvGMI" />
+</head>
+
+  <body oncontextmenu="return false;" onselectstart="return false" ondragstart="return false;">
+    <!-- room.html = 원본 `room.html?room_id=`(객실 상세).
+         **원본 7개 객실을 전수 대조했다 — 구성이 한 곳도 예외 없이 같다.**
+         사진 슬라이더 / PC·모바일 표 2벌 / 집기품목 / 이용안내 / 사진 4칸.
+
+         ⚠️ **히어로에 문구가 없다.** 원본은 `.inner` 안의 객실명을 주석 처리해 두고
+            빈 `.inner` 만 남겼다. 객실명은 아래 `.sub02-con-3 .title` 이 보여 준다.
+            자리는 유지한다 — 지우면 `.sub-visual .inner` 규격이 죽는다.
+         ⚠️ **PC 표와 모바일 표는 열 구성이 다르다.** PC 는 `객실명/기준/최대/유형/평형`
+            5열, 모바일은 `객실명(colspan 2)/기준/최대/유형(colspan 2)` 으로 **평형이 빠진다.**
+            한 벌만 만들면 한쪽 표의 열이 어긋난다.
+         ⚠️ 사진 슬라이더 컨테이너는 `.swiper.swiper__sub02.swiper-container` 그 자체다
+            (안쪽에 컨테이너가 따로 없다). 화살표는 그 **밖**, `.sub02-con-2` 직계다. -->
+    <div class="wrapper">
+      <div id="header-wrap"></div>
+
+      <div class="container">
+        <div class="sub-visual sub02" data-room-hero>
+          <div class="inner"></div>
+        </div>
+
+        <div class="sub-navi">
+          <ul data-room-tabs>
+            <li><a href="./layout-map.html">룸 미리보기</a></li>
+          </ul>
+        </div>
+
+        <div class="main-con sub02-con-3">
+          <div class="title" data-room-title></div>
+          <div class="desc" data-room-description></div>
+          <div class="main-con sub02-con-2">
+            <div class="swiper swiper__sub02 swiper-container">
+              <div class="swiper-wrapper" data-room-slides></div>
+            </div>
+            <div class="swiper-button-next"></div>
+            <div class="swiper-button-prev"></div>
+          </div>
+        </div>
+
+        <div class="main-con main-con-8 sub-table">
+          <div class="table__inner">
+            <!-- PC 표 — 5열 -->
+            <div class="price_table for_pc">
+              <table cellspacing="0" cellpadding="0" class="table_default">
+                <thead>
+                  <tr>
+                    <th style="width: 20%">객실명</th>
+                    <th style="width: 5%">기준</th>
+                    <th style="width: 5%">최대</th>
+                    <th style="width: 15%">유형</th>
+                    <th style="width: 15%">평형</th>
+                  </tr>
+                </thead>
+                <tbody data-room-table-pc></tbody>
+              </table>
+              <ul class="table_text" data-room-amenities-pc-wrap>
+                <!-- prettier-ignore -->
+                <li><strong>집기품목</strong> : <span data-room-amenities-pc></span></li>
+              </ul>
+            </div>
+
+            <!-- 모바일 표 — 4열(평형 없음). 객실명 셀은 원본이 `<span>` 으로 한 번 감싼다. -->
+            <div class="price_table for_m">
+              <table cellspacing="0" cellpadding="0" class="table_default">
+                <thead>
+                  <tr>
+                    <th colspan="2">객실명</th>
+                    <th>기준</th>
+                    <th>최대</th>
+                    <th colspan="2">유형</th>
+                  </tr>
+                </thead>
+                <tbody data-room-table-m></tbody>
+              </table>
+              <ul class="table_text" data-room-amenities-m-wrap>
+                <!-- prettier-ignore -->
+                <li><strong>집기품목</strong> : <span data-room-amenities-m></span></li>
+              </ul>
+            </div>
+
+            <!-- 객실 이용안내. 값이 없으면 `<ul>` 째 숨긴다. -->
+            <ul class="add_room_cont" data-room-info></ul>
+          </div>
+        </div>
+
+        <!-- 사진 4칸. 2열 그리드라 장수가 달라져도 깨지지 않지만 원본 구성대로 4장에서 끊는다. -->
+        <div class="main-con sub-con-img__wrap" data-room-photos></div>
+
+        <!-- ── 평면도 ──────────────────────────────────────
+             `roomtypes[].images[]` 중 `category` 가 `floorplan` 계열인 것.
+
+             ⚠️ **미노출이 기본이다.** 평면도를 올린 객실에서만 뜬다 — 백오피스가
+                `category: 'floorplan'` 을 내려주기 시작하면 자동으로 켜진다.
+                (`layout-map` 의 **배치도**는 반대로 없어도 placeholder 를 세운다.
+                 그쪽은 숙소에 하나뿐인 자리라 업주가 넣을 곳을 알아야 하고,
+                 여기는 객실마다 있을 수도 없을 수도 있는 자리다.)
+             ⚠️ **제목·설명 자리를 두지 않는다.** 도면 이미지 한 장이 전부다.
+                (사용자 지시 2026-09-16)
+             ⚠️ 평면도는 히어로·슬라이더·사진 그리드에서 **빠진다** —
+                `getPhotos()` 가 `getRoomFloorplanImages()` 의 URL 을 걸러낸다.
+                도면이 객실 사진 사이에 섞이면 안 된다.
+             ⚠️ 마크업은 layout-map 의 배치도(`.sub02-con-1`)와 같은 규격이다 —
+                어두운 막 + 가운데 코랄 원형 버튼(`pointer-events:none` 장식)이고
+                링크는 바깥 `<a>` 가 잡는다. 도면은 확대해 봐야 하므로 새 탭으로 연다. -->
+        <div class="main-con sub02-con-1" data-room-floorplan-section>
+          <div class="img">
+            <a href="#" target="_blank" rel="noopener" data-room-floorplan-link>
+              <img src="data:," alt="평면도" data-room-floorplan-image />
+            </a>
+          </div>
+          <!-- prettier-ignore -->
+          <a href="#!" class="btn" aria-hidden="true">평면도<br />크게보기</a>
+        </div>
+      </div>
+      <!--// container -->
+
+      <div id="footer-wrap"></div>
+    </div>
+
+    <div id="popup-container"></div>
+
+    <script src="//cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+    <script src="//cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.js"></script>
+    <script src="js/image-helpers.js"></script>
+    <script src="js/preview-handler.js"></script>
+    <script src="js/data-mapper/core/base-mapper.js"></script>
+    <script src="js/data-mapper/pages/header-footer-mapper.js"></script>
+    <script src="js/data-mapper/pages/room-mapper.js"></script>
+    <script src="js/header-footer-loader.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/pages/room.js"></script>
+    <script src="js/popup.js"></script>
+  </body>
+</html>

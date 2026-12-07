@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      html.tpl-loading body {
+        opacity: 0;
+      }
+      body {
+        opacity: 1;
+        transition: opacity 0.3s ease;
+      }
+    </style>
+    <script>
+      document.documentElement.classList.add('tpl-loading');
+      window.__tplReveal = function () {
+        document.documentElement.classList.remove('tpl-loading');
+      };
+      setTimeout(function () {
+        window.__tplReveal && window.__tplReveal();
+      }, 3000);
+    </script>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta property="og:type" content="website" />
+    <title data-page-title>제주 하이맘 키즈 가족 펜션 실버</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" type="text/css" href="styles/theme.css" />
+    <link rel="stylesheet" type="text/css" href="styles/reset.css" />
+    <link rel="stylesheet" type="text/css" href="styles/style.css" />
+    <link rel="stylesheet" type="text/css" href="styles/popup.css" />
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="//cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.css"
+    />
+    <style>
+      /* 404 는 원본에 대응 페이지가 없다 — 이 스킨에 맞춰 새로 만들었다.
+         ⚠️ 스킨의 4색(코랄/네이비/노랑/스카이블루) 중 **코랄**을 주색으로 쓴다
+            (헤더 활성 밑줄·예약 배지와 같은 색).
+         ⚠️ 영문 숫자는 본문 서체 `M PLUS Rounded 1c` 가 그대로 받는다 —
+            이 스킨에는 영문 전용 서체가 따로 없다(`Recipekorea` 는 로고용 한글 서체다).
+         ⚠️ 이 페이지에는 히어로가 없다. 헤더는 흰 배경 고정형이라 그대로 얹어도 된다
+            (KIDS2 처럼 「투명 헤더 위 흰 글씨」 문제가 생기지 않는다). */
+      .sub_404 {
+        position: relative;
+        overflow: hidden;
+        background-image: url('images/common/main_bg03.png');
+        background-position: center 0;
+        background-repeat: no-repeat;
+      }
+      .error_wrap {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 60vh;
+        padding: 160px 20px 140px;
+        text-align: center;
+      }
+      .error_wrap .error_code {
+        font-size: 130px;
+        font-weight: 900;
+        line-height: 0.9;
+        margin-bottom: 28px;
+        color: #ff7162;
+      }
+      .error_wrap .error_title {
+        font-size: 32px;
+        font-weight: 500;
+        margin-bottom: 18px;
+        color: #253b70;
+      }
+      .error_wrap .error_msg {
+        font-size: 16px;
+        line-height: 1.8;
+        color: #555;
+        word-break: keep-all;
+      }
+      .error_wrap .btn_wrap {
+        margin-top: 50px;
+      }
+      @media screen and (max-width: 640px) {
+        .error_wrap {
+          padding: 100px 20px 90px;
+        }
+        .error_wrap .error_code {
+          font-size: 80px;
+        }
+        .error_wrap .error_title {
+          font-size: 22px;
+        }
+        .error_wrap .error_msg {
+          font-size: 14px;
+        }
+      }
+    </style>
+    <!-- Open Graph Meta Tags for Social Media -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="제주 하이맘 키즈 가족 펜션 실버" />
+  <meta property="og:description" content="제주 바다 앞 제주 하이맘 키즈 실버 펜션입니다. 유아용품이 완비된 이곳에서 사랑하는 아이들과 함께 제주여행을 즐겨보세요." />
+  <meta property="og:image" content="https://bookingplay-media.s3.amazonaws.com/item_images/2026/01/29/xbBHAXI9TL1Y.jpg" />
+  <meta property="og:url" content="https://queensbaypension.com" />
+
+  <!-- Twitter Card Meta Tags -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="제주 하이맘 키즈 가족 펜션 실버" />
+  <meta name="twitter:description" content="제주 바다 앞 제주 하이맘 키즈 실버 펜션입니다. 유아용품이 완비된 이곳에서 사랑하는 아이들과 함께 제주여행을 즐겨보세요." />
+  <meta name="twitter:image" content="https://bookingplay-media.s3.amazonaws.com/item_images/2026/01/29/xbBHAXI9TL1Y.jpg" />
+  <meta name="naver-site-verification" content="6bfb17bb70b500498709a95eba8b336883c1a8d8" />
+  <meta name="google-site-verification" content="Lx9tA3mS50MpA8Gj9fJ3EfmKoum5GfNI38q4JCBvGMI" />
+</head>
+
+  <body oncontextmenu="return false;" onselectstart="return false" ondragstart="return false;">
+    <div class="wrapper">
+      <div id="header-wrap"></div>
+
+      <div class="container">
+        <div class="main-con sub_404">
+          <div class="error_wrap">
+            <div class="error_code">404</div>
+            <div class="error_title">페이지를 찾을 수 없습니다</div>
+            <div class="error_msg">
+              주소가 바뀌었거나 삭제된 페이지입니다.
+              <br />
+              아래 버튼을 눌러 처음으로 돌아가 주세요.
+            </div>
+            <div class="btn_wrap">
+              <a href="./index.html" class="btn-more">HOME</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!--// container -->
+
+      <div id="footer-wrap"></div>
+    </div>
+
+    <div id="popup-container"></div>
+
+    <script src="//cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+    <script src="//cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.js"></script>
+    <script src="js/image-helpers.js"></script>
+    <script src="js/preview-handler.js"></script>
+    <script src="js/data-mapper/core/base-mapper.js"></script>
+    <script src="js/data-mapper/pages/header-footer-mapper.js"></script>
+    <script src="js/header-footer-loader.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/pages/not-found.js"></script>
+    <script src="js/popup.js"></script>
+  </body>
+</html>

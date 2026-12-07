@@ -1,0 +1,7 @@
+node_modules/
+.DS_Store
+
+.smoke-*.cjs
+
+# 로컬 검수용 서버
+.serve.py

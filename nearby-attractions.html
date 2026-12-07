@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      html.tpl-loading body {
+        opacity: 0;
+      }
+      body {
+        opacity: 1;
+        transition: opacity 0.3s ease;
+      }
+    </style>
+    <script>
+      document.documentElement.classList.add('tpl-loading');
+      window.__tplReveal = function () {
+        document.documentElement.classList.remove('tpl-loading');
+      };
+      setTimeout(function () {
+        window.__tplReveal && window.__tplReveal();
+      }, 3000);
+    </script>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta property="og:type" content="website" />
+    <title data-page-title>제주 하이맘 키즈 가족 펜션 실버</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" type="text/css" href="styles/theme.css" />
+    <link rel="stylesheet" type="text/css" href="styles/reset.css" />
+    <link rel="stylesheet" type="text/css" href="styles/style.css" />
+    <link rel="stylesheet" type="text/css" href="styles/popup.css" />
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="//cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.css"
+    />
+    <!-- Open Graph Meta Tags for Social Media -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="제주 하이맘 키즈 가족 펜션 실버" />
+  <meta property="og:description" content="제주 바다 앞 제주 하이맘 키즈 실버 펜션입니다. 유아용품이 완비된 이곳에서 사랑하는 아이들과 함께 제주여행을 즐겨보세요." />
+  <meta property="og:image" content="https://bookingplay-media.s3.amazonaws.com/item_images/2026/01/29/xbBHAXI9TL1Y.jpg" />
+  <meta property="og:url" content="https://queensbaypension.com" />
+
+  <!-- Twitter Card Meta Tags -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="제주 하이맘 키즈 가족 펜션 실버" />
+  <meta name="twitter:description" content="제주 바다 앞 제주 하이맘 키즈 실버 펜션입니다. 유아용품이 완비된 이곳에서 사랑하는 아이들과 함께 제주여행을 즐겨보세요." />
+  <meta name="twitter:image" content="https://bookingplay-media.s3.amazonaws.com/item_images/2026/01/29/xbBHAXI9TL1Y.jpg" />
+  <meta name="naver-site-verification" content="6bfb17bb70b500498709a95eba8b336883c1a8d8" />
+  <meta name="google-site-verification" content="Lx9tA3mS50MpA8Gj9fJ3EfmKoum5GfNI38q4JCBvGMI" />
+</head>
+
+  <body oncontextmenu="return false;" onselectstart="return false" ondragstart="return false;">
+    <!-- nearby-attractions.html = 원본 `travel.html`(주변여행지).
+
+         ⚠️ **라벨 색이 4주기로 돈다** — yellow → pink → skyblue → blue.
+            (index·시설의 4주기와 색 이름이 다르다: orange 가 아니라 pink, deppblue 가
+             아니라 blue 다. 섞어 쓰면 규칙이 없는 클래스라 색이 빠진다.)
+         ⚠️ 원본 CSS 가 `.item .label .yellow`(자손 셀렉터)로 잘못 써서 **두 원본 모두
+            라벨 배경색이 빠져 있었다.** `.label.yellow` 로 바로잡았다.
+         ⚠️ `.main-con-11` 은 2열 그리드다 — 항목 수가 달라져도 깨지지 않는다.
+         ⚠️ **`.img` 는 `<img>` 다**(배경이 아니다). 다른 섹션과 구조가 반대다.
+         ⚠️ 원본 히어로 문구가 `TRAVLE` 로 **오타**다. `Travel` 로 바로잡는다.
+         ⚠️ `sections[0].enabled` 가 꺼지면 헤더 TRAVEL 대메뉴가 사라져 들어올 경로가
+            없다. URL 로 직접 오면 404 로 보낸다. -->
+    <div class="wrapper">
+      <div id="header-wrap"></div>
+
+      <div class="container">
+        <div class="sub-visual sub05" data-nearby-hero>
+          <div class="inner">
+            <div class="title" data-nearby-hero-title></div>
+          </div>
+        </div>
+
+        <div class="sub-navi">
+          <ul>
+            <li><a href="./nearby-attractions.html" class="on">주변 여행지</a></li>
+          </ul>
+        </div>
+
+        <div class="main-con main-con-10">
+          <!-- prettier-ignore -->
+          <div class="badge">Travel<span class="ico6" style="background:url('images/common/icon_pen.png') no-repeat 50%;background-size:auto 100%;"></span></div>
+          <!-- 원본 고정 문구 — 백오피스에 이 자리를 받을 슬롯이 없다. -->
+          <!-- prettier-ignore -->
+          <div class="title"><span class="bold">주변 여행지</span></div>
+          <div class="desc" data-nearby-description></div>
+        </div>
+
+        <div class="main-con main-con-11" data-nearby-list></div>
+      </div>
+      <!--// container -->
+
+      <div id="footer-wrap"></div>
+    </div>
+
+    <div id="popup-container"></div>
+
+    <script src="//cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+    <script src="//cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.js"></script>
+    <script src="js/image-helpers.js"></script>
+    <script src="js/preview-handler.js"></script>
+    <script src="js/data-mapper/core/base-mapper.js"></script>
+    <script src="js/data-mapper/pages/header-footer-mapper.js"></script>
+    <script src="js/data-mapper/pages/nearby-attractions-mapper.js"></script>
+    <script src="js/header-footer-loader.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/popup.js"></script>
+  </body>
+</html>

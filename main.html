@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      html.tpl-loading body {
+        opacity: 0;
+      }
+      body {
+        opacity: 1;
+        transition: opacity 0.3s ease;
+      }
+    </style>
+    <script>
+      document.documentElement.classList.add('tpl-loading');
+      window.__tplReveal = function () {
+        document.documentElement.classList.remove('tpl-loading');
+      };
+      setTimeout(function () {
+        window.__tplReveal && window.__tplReveal();
+      }, 3000);
+    </script>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta property="og:type" content="website" />
+    <title data-page-title>제주 하이맘 키즈 가족 펜션 실버 - 숙소소개</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" type="text/css" href="styles/theme.css" />
+    <link rel="stylesheet" type="text/css" href="styles/reset.css" />
+    <link rel="stylesheet" type="text/css" href="styles/style.css" />
+    <link rel="stylesheet" type="text/css" href="styles/popup.css" />
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="//cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.css"
+    />
+    <!-- Open Graph Meta Tags for Social Media -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="제주 하이맘 키즈 가족 펜션 실버 - 숙소소개" />
+  <meta property="og:description" content="제주 바다 앞 제주 하이맘 키즈 실버 펜션입니다. 유아용품이 완비된 이곳에서 사랑하는 아이들과 함께 제주여행을 즐겨보세요." />
+  <meta property="og:image" content="https://bookingplay-media.s3.amazonaws.com/item_images/2026/01/29/xbBHAXI9TL1Y.jpg" />
+  <meta property="og:url" content="https://queensbaypension.com" />
+
+  <!-- Twitter Card Meta Tags -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="제주 하이맘 키즈 가족 펜션 실버 - 숙소소개" />
+  <meta name="twitter:description" content="제주 바다 앞 제주 하이맘 키즈 실버 펜션입니다. 유아용품이 완비된 이곳에서 사랑하는 아이들과 함께 제주여행을 즐겨보세요." />
+  <meta name="twitter:image" content="https://bookingplay-media.s3.amazonaws.com/item_images/2026/01/29/xbBHAXI9TL1Y.jpg" />
+  <meta name="naver-site-verification" content="6bfb17bb70b500498709a95eba8b336883c1a8d8" />
+  <meta name="google-site-verification" content="Lx9tA3mS50MpA8Gj9fJ3EfmKoum5GfNI38q4JCBvGMI" />
+</head>
+
+  <body oncontextmenu="return false;" onselectstart="return false" ondragstart="return false;">
+    <!-- main.html = 원본 `about.html`(펜션소개) + `view.html`(외경보기) **합본**.
+
+         원본 두 페이지는 히어로만 다르고 나머지는 같은 부품으로 짜여 있다 —
+         `.main-con-1.sub01`(소개) / `.sub-con-img__wrap`(2열 사진 그리드) /
+         `.main-con-4.a_ladnscape`(Landscape 제목). 그래서 한 장에 이어 붙였다.
+
+         ⚠️ **서브 탭(`펜션 소개 | 외부 풍경`)을 삭제했다.** 합치면 탭이 자기 자신
+            둘로 갈리는 꼴이 된다. 헤더 ABOUT 서브메뉴에서도 「외경보기」를 뺐다.
+         ⚠️ **히어로는 view.html 쪽(슬라이더)을 쓴다.** about.html 은 배경 한 장짜리
+            `.sub-visual` 인데, 외경 사진을 전부 보여 주는 슬라이더가 합본에 맞다.
+            원본 view.html 도 `.sub-visual` 블록을 주석 처리하고 슬라이더를 쓴다.
+         ⚠️ 컨트롤 줄은 index 와 같은 `.util-box` 다 — 히어로 바닥(`bottom:0`)에 붙는다.
+            원본 view.html 은 `.util-box.view`(`bottom:30px`, 바닥에서 30px 띄움)인데
+            「원본 홈페이지와 같은 위치로」 요청(2026-12-07, queensbaypension)으로 `.view` 를 뗐다. -->
+    <div class="wrapper">
+      <div id="header-wrap"></div>
+
+      <div class="container">
+        <div class="main-visual__wrap visual-box">
+          <div class="main-visual">
+            <div class="swiper-container">
+              <div class="swiper-wrapper" data-main-hero-slides></div>
+            </div>
+            <div class="inner">
+              <!-- ⚠️ 페이지 라벨은 **고정 문구**다. 다른 서브 페이지의 `ROOMS` /
+                   `RESERVATION` / `LOCATION` 과 같은 성격이라 백오피스 값을 쓰지 않는다.
+                   비워 두면 `hero` 블록의 슬롯 하나가 라벨 하나에 묶여 낭비된다. -->
+              <div class="title">ABOUT</div>
+            </div>
+            <div class="util-box">
+              <div class="swiper-button-prev"></div>
+              <div class="swiper-pagination"></div>
+              <div class="swiper-progress-bar">
+                <span class="slide_progress-bar"></span>
+              </div>
+              <div class="swiper-button-next"></div>
+              <div
+                class="swiper-button-stop"
+                role="button"
+                tabindex="0"
+                aria-label="재생/정지"
+              ></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── 소개 영역 ← `about[0]` ──────────────────────
+               `about[0].title`       → 2톤 제목 (첫 줄 평문 + 나머지 `.bold`)
+               `about[0].description` → 본문
+               `about[0].images[0]`     → 위쪽 사진 띠 (`height:320px`)
+               `about[0].images` 2~5번째 → 아래 2열 그리드
+
+             ⚠️ **소개는 한 블록에 모은다.** `hero` 는 슬라이더 이미지만 쓴다 —
+                `hero.title`/`hero.description` 을 소개 문구로 돌렸다가 되돌렸다.
+                그러면 소개 사진 첫 장은 `hero`, 나머지는 `about[0]` 에 들어가고
+                `hero` 에 넣은 사진이 슬라이더에도 나온다. (사용자 판단 2026-09-16)
+             ⚠️ **첫 장은 띠가 가져가고 그리드는 2번째부터**다. 사진 5장이
+                「띠 1 + 그리드 4」로 정확히 떨어진다. 원본은 띠와 그리드 첫 칸에
+                같은 사진을 쓰지만(겹침), 백오피스 계약으로는 헷갈린다.
+                (사용자 판단 2026-09-16) -->
+        <div class="main-con main-con-1 sub01">
+          <div class="img">
+            <div data-main-intro-image></div>
+          </div>
+          <!-- prettier-ignore -->
+          <div class="badge">About Pension<span class="ico3" style="background:url('images/common/icon_bear.png') no-repeat 50%;background-size:auto 100%;"></span></div>
+          <div class="title" data-main-intro-title></div>
+          <div class="desc" data-main-intro-description></div>
+        </div>
+        <!-- ── 소개 사진 그리드 ← `about[0]` ──────────────
+             회색 띠 + 회전 배지 + 2열 사진 그리드.
+               `about[0].images` **2~5번째** → 2열 그리드 (첫 장은 위 띠가 가져간다)
+
+             ⚠️ **`about[]` 은 자리 순서로 쓴다** — `[0]` 소개 그리드 / `[1]` Landscape.
+                이 스킨의 두 사진 구간이 마크업이 서로 달라(회색 띠 vs 밤하늘 제목 블록)
+                같은 한 벌을 반복할 수 없기 때문이다. 순서를 바꾸면 자리가 바뀐다.
+
+             ⚠️ **이 구간에는 글자 자리가 없다.** 원본 `.sub01-con-1__wrap` 은 사진만
+                놓는 띠다(제목/본문은 위 `.main-con-1.sub01` 이 갖는다). 그래서
+                `about[i].title` / `about[i].description` 은 쓰이지 않는다 —
+                백오피스 스키마 형태라 비워 둘 뿐 지울 수는 없다.
+             ⚠️ `.sub01-con-1__wrap::after` 는 위로 66px 튀어나온 **회전 배지**다
+                (`animation: rotate-move 10s linear infinite`). 블록을 여러 벌 만들면
+                배지도 그만큼 늘어난다 — 원본은 한 벌뿐이라 드러나지 않던 자리다.
+             ⚠️ `.sub-con-img__wrap` 은 `grid-template-columns: repeat(2,1fr)` 이라
+                장수가 달라져도 깨지지 않는다. 다만 장식 좌표가 2행 기준이라
+                **앞 4장에서 끊는다**(원본 구성). -->
+        <div data-main-about-grids></div>
+
+        <!-- ── Landscape ← `about[1]` ─────────────────────
+             원본 view.html 의 하단이다.
+               `about[1].title`  → 2톤 제목 (첫 줄 평문 + 나머지 `.bold`)
+               `about[1].images` 앞 4장 → 2열 사진 그리드
+             ⚠️ `.main-con-4__wrap.sub02` 는 index 와 달리 `background:none` 이고
+                제목 색이 `#333` 이다(index 는 밤하늘 배경 위 흰 글씨).
+             ⚠️ `.a_ladnscape` 는 `padding-bottom:10%!important` 뿐이다 — index 처럼
+                슬라이더를 절대배치로 품지 않는다. 제목만 있는 블록이다. -->
+        <div class="main-con-4__wrap sub02" data-main-landscape-section>
+          <div class="main-con main-con-4 a_ladnscape">
+            <!-- prettier-ignore -->
+            <div class="badge">Landscape<span class="ico1" style="background:url('images/common/icon_moon.png') no-repeat 50%;background-size:auto 100%;"></span></div>
+            <div class="title" data-main-landscape-title></div>
+          </div>
+        </div>
+        <div class="main-con sub-con-img__wrap" data-main-landscape-images>
+          <div class="icon__wrap">
+            <img src="images/common/icon_house.png" alt="" />
+            <img src="images/common/icon_car.png" alt="" />
+            <img src="images/common/icon_roket.png" alt="" />
+          </div>
+        </div>
+      </div>
+      <!--// container -->
+
+      <div id="footer-wrap"></div>
+    </div>
+
+    <div id="popup-container"></div>
+
+    <script src="//cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+    <script src="//cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.js"></script>
+    <script src="js/image-helpers.js"></script>
+    <script src="js/preview-handler.js"></script>
+    <script src="js/data-mapper/core/base-mapper.js"></script>
+    <script src="js/data-mapper/pages/header-footer-mapper.js"></script>
+    <script src="js/data-mapper/pages/main-mapper.js"></script>
+    <script src="js/header-footer-loader.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/pages/main.js"></script>
+    <script src="js/popup.js"></script>
+  </body>
+</html>

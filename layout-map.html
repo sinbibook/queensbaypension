@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      html.tpl-loading body {
+        opacity: 0;
+      }
+      body {
+        opacity: 1;
+        transition: opacity 0.3s ease;
+      }
+    </style>
+    <script>
+      document.documentElement.classList.add('tpl-loading');
+      window.__tplReveal = function () {
+        document.documentElement.classList.remove('tpl-loading');
+      };
+      setTimeout(function () {
+        window.__tplReveal && window.__tplReveal();
+      }, 3000);
+    </script>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta property="og:type" content="website" />
+    <title data-page-title>제주 하이맘 키즈 가족 펜션 실버</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" type="text/css" href="styles/theme.css" />
+    <link rel="stylesheet" type="text/css" href="styles/reset.css" />
+    <link rel="stylesheet" type="text/css" href="styles/style.css" />
+    <link rel="stylesheet" type="text/css" href="styles/popup.css" />
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="//cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.css"
+    />
+    <!-- Open Graph Meta Tags for Social Media -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="제주 하이맘 키즈 가족 펜션 실버" />
+  <meta property="og:description" content="제주 바다 앞 제주 하이맘 키즈 실버 펜션입니다. 유아용품이 완비된 이곳에서 사랑하는 아이들과 함께 제주여행을 즐겨보세요." />
+  <meta property="og:image" content="https://bookingplay-media.s3.amazonaws.com/item_images/2026/01/29/xbBHAXI9TL1Y.jpg" />
+  <meta property="og:url" content="https://queensbaypension.com" />
+
+  <!-- Twitter Card Meta Tags -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="제주 하이맘 키즈 가족 펜션 실버" />
+  <meta name="twitter:description" content="제주 바다 앞 제주 하이맘 키즈 실버 펜션입니다. 유아용품이 완비된 이곳에서 사랑하는 아이들과 함께 제주여행을 즐겨보세요." />
+  <meta name="twitter:image" content="https://bookingplay-media.s3.amazonaws.com/item_images/2026/01/29/xbBHAXI9TL1Y.jpg" />
+  <meta name="naver-site-verification" content="6bfb17bb70b500498709a95eba8b336883c1a8d8" />
+  <meta name="google-site-verification" content="Lx9tA3mS50MpA8Gj9fJ3EfmKoum5GfNI38q4JCBvGMI" />
+</head>
+
+  <body oncontextmenu="return false;" onselectstart="return false" ondragstart="return false;">
+    <!-- layout-map.html = 원본 `room.html`(객실 목록).
+
+         ⚠️ **헤더 메뉴에서는 「미리보기」다.** `pages.layoutMap.sections[0].enabled` 로
+            켜고 끈다. 꺼지면 헤더 항목이 사라지고 이 페이지는 404 로 보낸다.
+         ⚠️ 서브 히어로가 index 와 다르다 — 슬라이더가 아니라 **배경 한 장짜리
+            `.sub-visual`**(400px / 모바일 250px)이다.
+         ⚠️ 카드 색은 `nth-child(3n±k)` 3주기로 돈다(라벨 배경 + hover 오버레이).
+            원본은 1~12 를 일일이 나열해 13실부터 색이 빠졌다 — 주기식으로 바꿨다.
+         ⚠️ `.main-con-2__wrap.sub02` 는 index 와 달리 `::before` 배경이 없고
+            제목/설명이 어두운 글씨다. -->
+    <div class="wrapper">
+      <div id="header-wrap"></div>
+
+      <div class="container">
+        <div class="sub-visual sub02" data-layout-hero>
+          <div class="inner">
+            <div class="title" data-layout-hero-title></div>
+          </div>
+        </div>
+
+        <!-- 객실 탭. 첫 칸은 정적이고 그 뒤로 객실이 붙는다(`renderRoomTabs`).
+             ⚠️ `.on` 은 `<li>` 가 아니라 `<a>` 에 붙는다(`.sub-navi a.on{color:#ff7162}`). -->
+        <div class="sub-navi">
+          <ul data-room-tabs>
+            <li><a href="./layout-map.html" class="on">룸 미리보기</a></li>
+          </ul>
+        </div>
+
+        <div class="main-con-2__wrap sub02">
+          <div class="main-con main-con-2 sub02">
+            <!-- prettier-ignore -->
+            <div class="badge">Room Preview<span class="ico4" style="background:url(\'images/common/icon_star.png\') no-repeat 50%;background-size:auto 100%;"></span></div>
+            <div class="title" data-layout-room-title></div>
+            <div class="desc" data-layout-room-description></div>
+            <!-- ⚠️ 원본은 여기 `VIEW MORE` 버튼을 **주석 처리**해 뒀다.
+                 이 페이지가 곧 목록이라 갈 곳이 없다. 싣지 않는다. -->
+          </div>
+          <div class="swiper-con-2">
+            <div class="swiper-container">
+              <div class="swiper-wrapper" data-layout-room-list></div>
+            </div>
+            <div class="button__wrap">
+              <div class="swiper-button-prev"></div>
+              <div class="swiper-button-next"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── 배치도 ──────────────────────────────────────
+             `layoutMap.about.images[0]`.
+             ⚠️ 원본은 같은 그림을 `<a>` 두 벌(`.m_hidden` PC / `.m_visible` 모바일)로
+                감싸는데 **모바일 쪽 href 가 `#!` 라 눌러도 아무 일도 없다.**
+                한 벌로 합치고 두 화면 모두 원본 이미지를 새 탭으로 연다.
+             ⚠️ `.btn`(배치도 크게보기)은 `pointer-events:none` 인 **장식**이다.
+                링크는 바깥 `<a>` 가 잡는다. 모바일에서는 `display:none` 이다.
+             ⚠️ 그림이 없어도 구간을 숨기지 않는다 — 업주가 넣을 자리를 알아야 하므로
+                placeholder 를 세운다. (객실 상세의 평면도는 반대로 없으면 숨긴다.) -->
+        <div class="main-con sub02-con-1">
+          <div class="img">
+            <a href="#!" target="_blank" rel="noopener" data-layout-map-link>
+              <img src="data:," alt="배치도" data-layout-map-image />
+            </a>
+          </div>
+          <!-- prettier-ignore -->
+          <a href="#!" class="btn" aria-hidden="true">배치도<br />크게보기</a>
+        </div>
+      </div>
+      <!--// container -->
+
+      <div id="footer-wrap"></div>
+    </div>
+
+    <div id="popup-container"></div>
+
+    <script src="//cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+    <script src="//cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.js"></script>
+    <script src="js/image-helpers.js"></script>
+    <script src="js/preview-handler.js"></script>
+    <script src="js/data-mapper/core/base-mapper.js"></script>
+    <script src="js/data-mapper/pages/header-footer-mapper.js"></script>
+    <script src="js/data-mapper/pages/layout-map-mapper.js"></script>
+    <script src="js/header-footer-loader.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/pages/layout-map.js"></script>
+    <script src="js/popup.js"></script>
+  </body>
+</html>

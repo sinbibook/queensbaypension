@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      html.tpl-loading body {
+        opacity: 0;
+      }
+      body {
+        opacity: 1;
+        transition: opacity 0.3s ease;
+      }
+    </style>
+    <script>
+      document.documentElement.classList.add('tpl-loading');
+      window.__tplReveal = function () {
+        document.documentElement.classList.remove('tpl-loading');
+      };
+      setTimeout(function () {
+        window.__tplReveal && window.__tplReveal();
+      }, 3000);
+    </script>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta property="og:type" content="website" />
+    <title data-page-title>제주 하이맘 키즈 가족 펜션 실버 - 예약안내</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" type="text/css" href="styles/theme.css" />
+    <link rel="stylesheet" type="text/css" href="styles/reset.css" />
+    <link rel="stylesheet" type="text/css" href="styles/style.css" />
+    <link rel="stylesheet" type="text/css" href="styles/popup.css" />
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="//cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.css"
+    />
+    <!-- Open Graph Meta Tags for Social Media -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="제주 하이맘 키즈 가족 펜션 실버 - 예약안내" />
+  <meta property="og:description" content="제주 바다 앞 제주 하이맘 키즈 실버 펜션입니다. 유아용품이 완비된 이곳에서 사랑하는 아이들과 함께 제주여행을 즐겨보세요." />
+  <meta property="og:image" content="https://bookingplay-media.s3.amazonaws.com/item_images/2026/01/29/xbBHAXI9TL1Y.jpg" />
+  <meta property="og:url" content="https://queensbaypension.com" />
+
+  <!-- Twitter Card Meta Tags -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="제주 하이맘 키즈 가족 펜션 실버 - 예약안내" />
+  <meta name="twitter:description" content="제주 바다 앞 제주 하이맘 키즈 실버 펜션입니다. 유아용품이 완비된 이곳에서 사랑하는 아이들과 함께 제주여행을 즐겨보세요." />
+  <meta name="twitter:image" content="https://bookingplay-media.s3.amazonaws.com/item_images/2026/01/29/xbBHAXI9TL1Y.jpg" />
+  <meta name="naver-site-verification" content="6bfb17bb70b500498709a95eba8b336883c1a8d8" />
+  <meta name="google-site-verification" content="Lx9tA3mS50MpA8Gj9fJ3EfmKoum5GfNI38q4JCBvGMI" />
+</head>
+
+  <body oncontextmenu="return false;" onselectstart="return false" ondragstart="return false;">
+    <!-- reservation.html = 원본 `reservation.html`(이용안내).
+
+         ⚠️ **원본 서브 탭 둘째 칸이 통째로 깨져 있다.** CMS 가 이용안내 **본문 전체**를
+            `<a href="…">` 의 href 슬롯에 그대로 밀어 넣어서, 링크 주소가 수천 자짜리
+            `[입퇴실안내]<br>- 입실: 15시…` 가 돼 있다. 누르면 그 문자열을 경로로 해석해
+            404 로 튄다. 템플릿은 `./reservation.html` 로 정상화한다.
+         ⚠️ **첫 칸이 외부 예약 링크다**(`target="_blank"`). 현재 페이지 탭은 **둘째 칸**이다.
+            예약 URL 이 없으면 `<li>` 와 앞 구분선을 함께 숨긴다 —
+            링크만 죽이면 눌리지 않는 탭이 남는다.
+         ⚠️ 본문은 `<br>` 로 줄이 나뉜 **긴 한 덩어리**다. `textContent` 로 넣으면
+            한 줄로 눌린다 — `nl2br` 를 태운다.
+         ⚠️ 블록이 `pages.reservation` 에 `hero` + `about` **둘뿐**이라 원본의
+            「02. 환불안내」를 받을 자리가 없다. 그건
+            `property.refundSettings.customerRefundNotice` 에서 온다. -->
+    <div class="wrapper">
+      <div id="header-wrap"></div>
+
+      <div class="container">
+        <div class="sub-visual sub04" data-reservation-hero>
+          <div class="inner">
+            <div class="title" data-reservation-hero-title></div>
+          </div>
+        </div>
+
+        <div class="sub-navi">
+          <ul>
+            <li data-booking-wrap>
+              <a href="#" target="_blank" data-booking-link>예약하기</a>
+            </li>
+            <div class="bullet" data-booking-wrap></div>
+            <li><a href="./reservation.html" class="on">이용안내</a></li>
+          </ul>
+        </div>
+
+        <div class="main-con-7">
+          <div class="title" data-reservation-title></div>
+        </div>
+
+        <!-- `.main-con-9` 는 `.top`(소제목) + `.bottom`(본문)이 짝으로 반복되는 구조다. -->
+        <div class="main-con main-con-9" data-reservation-blocks></div>
+      </div>
+      <!--// container -->
+
+      <div id="footer-wrap"></div>
+    </div>
+
+    <div id="popup-container"></div>
+
+    <script src="//cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+    <script src="//cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.js"></script>
+    <script src="js/image-helpers.js"></script>
+    <script src="js/preview-handler.js"></script>
+    <script src="js/data-mapper/core/base-mapper.js"></script>
+    <script src="js/data-mapper/pages/header-footer-mapper.js"></script>
+    <script src="js/data-mapper/pages/reservation-mapper.js"></script>
+    <script src="js/header-footer-loader.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/popup.js"></script>
+  </body>
+</html>

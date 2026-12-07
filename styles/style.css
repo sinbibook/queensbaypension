@@ -1,0 +1,2768 @@
+@charset "UTF-8";
+
+/* Style CSS — t-template-KIDS3
+ * 원본: jejusky.kr (정본) / 동일 계열 대조: queensbaypension.com
+ *
+ * 두 원본의 `style.css` 는 52.5KB / 54.0KB 이고 diff 는 **업체별 수치 몇 줄과
+ * 객실 수만큼 늘어난 `nth-child` 셀렉터**뿐이다. `reset.css` · `script.js` 는
+ * 사실상 바이트 단위로 같다. 색도 완전히 같다 — 상위 4색의 **출현 빈도까지**
+ * `#ff7162`×23 / `#253b70`×16 / `#fbb419`×14 / `#43b3d9`×13 으로 일치한다.
+ * 그래서 정본을 jejusky 로 두고, 갈리는 자리만 아래에 적었다. 확인함 2026-09-16.
+ *
+ * ⚠️ 웹폰트 `@import` 와 `@font-face` 는 `styles/reset.css` 로 옮겼다.
+ *    원본은 `reset.css` 와 `style.css` **양쪽에** 같은 선언을 중복으로 싣는다.
+ * ⚠️ 원본이 쓰던 패밀리명 `Pretendard-Regular` → `Pretendard` 로 바꿨다.
+ *    원본은 400 한 벌만 싣고 500/700/900 을 쓰는데, reset.css 가 9굵기를
+ *    `Pretendard` 한 패밀리로 싣기 때문이다. (합성 볼드 → 진짜 글리프)
+ *
+ * ── 원본에서 걷어낸 것 ─────────────────────────────────
+ * | 무엇 | 원본 상태 | 처리 |
+ * | --- | --- | --- |
+ * | `html, body { overflow: hideen }` | **오타**라 브라우저가 무시한다 | 제거(무효 선언) |
+ * | `.sub-visual.sub01~06` 배경 6규칙 | `../img/sub0N_visual01.png` — **서버에 파일이 없다**(전부 404). 게다가 모든 서브 페이지가 인라인 `style` 로 배경을 덮는다 | 싣지 않음 |
+ * | `../img/…` 경로 18곳 | `/css/style.css` 기준 `/img/` 로 풀려 **전부 404**. 11종은 `/assets/images/common/` 에 실물이 있다 | `../images/common/` 으로 교정 |
+ *
+ * ⚠️ **`url()` 은 이 파일(`styles/`) 기준 상대경로다 — `../images/common/…` 이다.**
+ *    HTML 인라인 `style` 과 JS 는 페이지(루트) 기준이라 `images/common/…` 이고,
+ *    같은 그림인데 접두가 다르다. 헷갈려서 `images/common/…` 으로 쓰면
+ *    `/styles/images/common/…` 으로 풀려 **조용히 404** 가 난다(콘솔에도 안 남는다 —
+ *    배경 이미지라 그냥 안 그려질 뿐이다). `.smoke-assets.cjs` 가 이걸 잡는다.
+ * | `.main-visual__wrap {}` | 빈 규칙 | 제거 (stylelint `block-no-empty`) |
+ * | `.header .logo` | `font-family`·`font-size`·`font-weight`·`color` 가 **각각 두 번**(값은 같다) | 앞 4선언 제거 — 렌더 동일 |
+ * | `.header .hd_cont .reservation` | `display:flex` 뒤에 `display:block`. block 이 이기므로 `flex-direction:column` 은 죽은 선언 | `display:block` 만 남김. ⚠️ 그래서 **아이콘 컨테이너가 `<div>`(블록)여야** 「예약하기」가 아랫줄로 내려간다 — `<span>` 이면 옆으로 붙는다 |
+ * | `.aside_box ul.depth_list li` | `line-height` 가 `30px` 뒤에 `2em`(=28px) | 뒤엣것만 남김 |
+ *
+ * ⚠️ **`html, body { height: 100vh }` 는 그대로 둔다.** 같은 규칙의
+ *    `overflow: hideen` 오타가 무효라서 `overflow` 가 기본값 `visible` 로 남고,
+ *    그 덕에 본문이 넘쳐 **문서가 정상 스크롤된다.** 오타를 `hidden` 으로
+ *    「고치면」 페이지가 통째로 스크롤 불가가 된다 — 고칠 자리가 아니다.
+ *
+ * ⚠️ `* { box-sizing: border-box }` 는 원본이 이 파일 맨 위에 둔다.
+ *    `reset.css` 로 끌어오지 않았다 — 로드 순서에 따라 우선순위가 바뀐다.
+ *
+ * ── 색 토큰을 어디까지 물릴지 (사용자 지시 2026-09-16) ──
+ * **판정 기준은 「한 화면에 여러 색이 같이 보이는가」다.**
+ *
+ * | | 처리 |
+ * | --- | --- |
+ * | **알록달록** — 배지(index 5개 나란히) · 객실 카드 라벨/hover · index Special 4칸 · 주변여행지 라벨 · Address/Tel 라벨 | **하드코딩 유지** |
+ * | **단색 UI** — 헤더 hover 언더라인/예약 배지 · 히어로 컨트롤 바 · VIEW MORE · 푸터 전화 pill · 배치도/평면도 크게보기 · 서브 탭 활성 · 모바일 메뉴 패널 · 시설 상세 요약 · **객실 상세(객실명·표 머리·화살표)** | **`--color-secondary`** |
+ *
+ * ⚠️ 객실 상세의 셋은 원본이 네이비였다. 한 화면에 다른 색과 섞이지 않는 **단색 UI** 라
+ *    기준대로 강조색으로 묶었다. (사용자 지시 2026-09-16)
+ *    남은 네이비는 **로고**(브랜드 자산이라 손대지 않는다)와 **알록달록 영역**
+ *    (`.main-con-4 .badge` · Special/주변여행지 4주기)뿐이다.
+ *
+ * ⚠️ **시설 상세 요약(`.sub03-con-1`)은 CSS 에 4주기가 있지만 화면엔 한 색만 보인다.**
+ *    `facility.html?id=` 가 한 번에 시설 하나만 그리기 때문이다. 알록달록이 아니라
+ *    「페이지마다 색이 달라지는」 것뿐이라 강조색으로 묶었다. 번호 배지 배경 틴트도
+ *    같이 묶어야 색이 어긋나지 않아 `color-mix` 로 유도한다.
+ * ⚠️ 알록달록 영역의 색을 토큰으로 묶으면 **업주가 색을 바꿔도 4색 중 하나만 바뀌어**
+ *    더 어색해진다. 그래서 일부러 리터럴로 둔다.
+ *
+ * ⚠️ 색 토큰화(`styles/theme.css`)는 **매핑이 전부 끝난 뒤에** 한다.
+ *    먼저 하면 이식 중 원본과 대조가 안 된다. (KIDS2 와 같은 순서)
+ * ------------------------------------------------------ */
+
+* {
+  box-sizing: border-box;
+}
+
+img {
+  width: 100%;
+  vertical-align: top;
+}
+
+a {
+  display: inline-block;
+  text-decoration: none;
+  color: #333;
+}
+
+html,
+body {
+  height: 100vh;
+}
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  /* ⚠️ 원본에 없는 선언이다. 이게 없으면 `--color-primary` 를 바꿔도 바탕이 안 바뀐다
+     (원본은 브라우저 기본 흰색에 기대고 있다). */
+  background: var(--color-primary);
+  line-height: 1.4;
+  font-family: var(--font-en-main), var(--font-ko-sub), 'Noto Sans KR', sans-serif;
+  color: #222;
+  letter-spacing: -0.5px;
+  word-break: keep-all;
+  overflow-x: hidden;
+}
+
+.icon img {
+  width: auto;
+}
+
+.wrapper {
+  overflow: hidden;
+}
+
+.btn-more {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  width: 160px;
+  height: 48px;
+  padding: 0 25px;
+  line-height: 48px;
+  background-color: var(--color-secondary);
+  border-radius: 30px;
+  font-size: 12px;
+  color: #fff;
+}
+/* ⚠️ 원본의 `.btn-more::before` 를 **싣지 않았다.** 버튼 아래로 5px 삐져나오는
+      짙은 코랄(`#a8493f`) 그림자였는데, 버튼 본색이 `--color-secondary` 를 따르게 된
+      뒤로는 **그림자만 원래 코랄로 남아** 색이 어긋난다. 한 곳뿐이라 공식으로
+      유도할 근거도 약하다(`color-mix` 로 묶으면 틀어졌을 때 버튼이 깨진다).
+      (사용자 지시 2026-09-16) */
+.btn-more::after {
+  display: inline-block;
+  width: 7px;
+  height: 12px;
+  background-image: url('../images/common/icon_arrow01.png');
+  content: '';
+}
+
+.btn__top {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: fixed;
+  z-index: 10;
+  right: 100px;
+  bottom: 35px;
+  width: 75px;
+  height: 75px;
+  padding-top: 20px;
+  border-radius: 50%;
+  background-color: #43b3d9;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.btn__top span {
+  width: 20px;
+  height: 20px;
+  position: absolute;
+  top: 15px;
+}
+.link {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+/* ⚠️ `.header` 에는 `position` 이 없다 — 원본 그대로 둔다.
+      그래서 안쪽 `position:absolute` 들의 기준이 **초기 컨테이닝 블록(문서 원점)** 이다.
+      헤더가 문서 맨 위(y=0)에 있으므로 `.hd_lnb_bg`(top:80px)와
+      `.hd_cont .reservation`(top:0)은 결과적으로 의도한 자리에 온다.
+      `position:relative` 를 주면 이 둘은 그대로지만 아래 `::after` 가 되살아나
+      **원본에 없던 흰 판이 새로 생긴다.** 렌더 결과를 원본과 맞추려고 두 번째
+      드롭 패널을 만들지 않는다. */
+.header {
+  width: 100%;
+  height: 80px;
+  line-height: 80px;
+}
+.header:hover .hd_cont ul .depth1 .depth_box {
+  display: block;
+}
+
+.header:hover .hd_lnb_bg {
+  display: block;
+}
+
+/* ⚠️ 원본의 `.header::after` / `.header:hover::after` 를 **싣지 않았다.**
+      `top:100%` 인데 기준이 초기 컨테이닝 블록이라 100% = **뷰포트 높이**로 풀린다.
+      즉 드롭다운 뒤가 아니라 **한 화면 아래**에 100vw×200px 흰 판이 그려진다 —
+      헤더에 마우스를 올릴 때마다 본문 위로 흰 띠가 지나가는 원본 버그다.
+      드롭 패널 구실은 바로 위 `.hd_lnb_bg`(rgba(255,255,255,.8), 600px)가
+      이미 제대로 하고 있어서 기능 손실도 없다.
+      ※ 솔리드 #fff 패널이 디자인 의도였다면 `.hd_lnb_bg` 의 배경을 불투명으로
+        바꾸는 쪽이 맞다 — 사용자 확인 대기. */
+.header .logo {
+  width: 240px;
+  float: left;
+  padding-left: 50px;
+  font-family: Recipekorea;
+  font-size: 22px;
+  font-weight: 700;
+  color: #253b70;
+}
+.hd_cont ul {
+  width: calc(100% - 300px);
+  float: right;
+  height: 80px;
+  margin: 0;
+  padding: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.hd_cont ul .depth1:hover::after {
+  display: block;
+}
+/* ⚠️ **활성 밑줄도 항목 가운데에 물린다 — 원본의 `left:40px` 를 버렸다.**
+   원본은 왼쪽에서 40px 떨어진 자리에 항목 폭의 50% 짜리 선을 그렸다.
+   여백 50px 일 때는 글자 아래에 얼추 걸치지만, 태블릿 대응으로 여백을 25px 로
+   줄이면 항목이 좁아져 **밑줄이 오른쪽으로 밀리고 글자 밖으로 삐져나간다.**
+   서브메뉴와 같은 이유·같은 방식으로 고쳤다(`left:50%` + `translateX(-50%)`).
+   ⚠️ `bottom:-30px` 은 `top:78px` + `height:3px` 에 덮이는 **죽은 선언**이라 뺐다. */
+.header ul .depth1::after {
+  display: none;
+  position: absolute;
+  top: 78px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 50%;
+  height: 3px;
+  background-color: var(--color-secondary);
+  content: '';
+}
+
+.hd_cont ul li.depth1 {
+  display: inline-block;
+  padding: 0 50px;
+  text-align: center;
+  position: relative;
+  z-index: 99;
+  font-weight: 700;
+}
+
+/* ⚠️ **서브메뉴는 대메뉴에 가운데로 물린다 — 원본의 `left:-6px` 를 버렸다.**
+   원본은 200px 짜리 `.depth_box` 를 `left:-6px` 로 고정해 두었다. 그러면 서브 글자
+   중심이 `.depth1` 왼쪽에서 **항상 79px** 인데, 대메뉴 글자 중심은
+   `(글자폭 + 좌우여백×2) / 2` 라 여백이 바뀌면 같이 움직인다.
+   원본 여백(50px)에서는 우연히 ±9px 로 맞았을 뿐이고,
+   태블릿 대응으로 여백을 25px 로 줄이자 **28px 어긋났다.**
+   `left:50% + translateX(-50%)` 로 부모 중심에 물리면 여백·글자폭과 무관하게 맞는다.
+   ⚠️ `li` 가 200px 통 안에서 170px 라 `margin: 0 auto` 로 가운데 둬야 한다. */
+.hd_cont ul .depth1 .depth_box {
+  display: none;
+  position: absolute;
+  line-height: 40px;
+  width: 200px;
+  left: 50%;
+  transform: translateX(-50%);
+  top: 99px;
+  font-weight: 500;
+}
+/* 템플릿 추가분 — 항목이 많거나 이름이 길면 600px 배경판(.hd_lnb_bg, top:80px) 밖으로 흘러
+   본문 글자와 겹친다(queensbay 객실 9개). 판 안쪽(680 - 99 - 여백 21px)에서 끊고 세로로 스크롤한다.
+   스크롤 영역이 .header 안이라 휠을 굴려도 :hover 가 풀리지 않는다.
+   ⚠️ `.depth_box` 도 `ul` 이라 대메뉴 줄의 `.hd_cont ul { height: 80px }` 를 같이 받는다.
+      원본은 overflow 가 visible 이라 80px 밖으로 넘친 글자가 그냥 보였을 뿐이다 → height 를 되돌린다. */
+.hd_cont ul .depth1 .depth_box {
+  height: auto;
+  max-height: 560px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #d9d9d9 transparent;
+}
+/* 스크롤바는 막대만 연한 회색 — 트랙은 비운다 (Safari 등 scrollbar-color 미지원 브라우저용) */
+.hd_cont ul .depth1 .depth_box::-webkit-scrollbar {
+  width: 6px;
+}
+.hd_cont ul .depth1 .depth_box::-webkit-scrollbar-track {
+  background: transparent;
+}
+.hd_cont ul .depth1 .depth_box::-webkit-scrollbar-thumb {
+  border-radius: 3px;
+  background: #d9d9d9;
+}
+.hd_cont ul .depth1 .depth_box li {
+  width: 170px;
+  margin: 0 auto;
+  line-height: 24px;
+  padding-bottom: 13px;
+}
+/* ⚠️ **배경 이미지를 CSS 도형으로 바꿨다.** 원본은 `icon_reservationbg.png`
+      (120×120 네이비 단색 + 바닥 중앙 V홈)를 깔았는데, 색이 그림에 구워져 있어
+      업주가 테마 색을 바꿔도 이 배지만 네이비로 남았다.
+
+      그림을 픽셀 단위로 재 보니 **완전한 단색 사각형 + 바닥 V홈**이다 —
+      꼭짓점이 정확히 가운데(x 50%), 높이의 **88.3%**(y=106/120) 지점에서 시작해
+      바닥 양끝까지 직선으로 벌어진다. 그래서 `clip-path` 로 그대로 그릴 수 있고,
+      배경색을 `--color-secondary` 에 물릴 수 있다. (사용자 지시 2026-09-16)
+
+   ⚠️ `clip-path` 는 **내용도 함께 자른다.** 아이콘(32px) + 「예약하기」(line-height 34px)
+      + `padding-top:20px` 을 합쳐도 약 90px 라 홈이 시작되는 106px 위쪽에 들어간다.
+      글자를 키우거나 줄을 늘리면 아래가 잘리므로 주의할 것. */
+.header .hd_cont .reservation {
+  display: block;
+  position: absolute;
+  top: 0;
+  right: 20px;
+  z-index: 99;
+  width: 120px;
+  height: 120px;
+  padding-top: 20px;
+  line-height: 34px;
+  background-color: var(--color-secondary);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 88.3%, 0 100%);
+  color: #fff;
+  text-align: center;
+}
+.header .reservation .icon {
+  margin-bottom: 8px;
+}
+
+/* 네이버 · 인스타그램 버튼 (socialLinks.blog / .instagram) — 원본 jejusky 헤더에는 없는 템플릿 추가분.
+   PC: 예약 배지(right:20px, 120px) 바로 왼쪽 20px 띄워 80px 바 세로 가운데에 띄운다.
+   ⚠️ `.header` 에 `position` 이 없어 기준은 문서 원점이다 — `.reservation` 과 같은 방식(top:0).
+   ⚠️ 버튼 표시는 매퍼가 `<a>` 의 인라인 display 로 정한다(기본 숨김). 여기서는 크기·자리만.
+   ⚠️ 이미지는 높이만 고정한다 — 인스타 로고가 122×126 이라 정사각 박스에 넣으면 찌그러진다. */
+.hd_social {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  position: absolute;
+  top: 0;
+  right: 160px;
+  z-index: 99;
+  height: 80px;
+  line-height: 1;
+}
+/* 예약 URL 이 없어 배지가 숨으면 140px 빈칸이 남지 않게 오른쪽 끝으로 당긴다 */
+[data-booking='off'] .hd_social {
+  right: 20px;
+}
+.hd_social a,
+.m_social a {
+  display: block;
+  line-height: 0;
+}
+.hd_social img {
+  display: block;
+  width: auto;
+  height: 30px;
+}
+.m_social {
+  display: none;
+}
+.header .btn-close {
+  display: none;
+}
+
+.header .hd_lnb_bg {
+  display: none;
+  position: absolute;
+  left: 50%;
+  top: 80px;
+  background: rgb(255, 255, 255, 0.8);
+  z-index: 98;
+  overflow: hidden;
+  box-sizing: border-box;
+  height: 600px;
+  transition: all 0.5s;
+  /* max-width: 1480px; */
+  width: 111%;
+  transform: translateX(-50%);
+}
+
+.aside {
+  display: none;
+}
+
+.footer {
+  background-color: #333;
+  color: #888;
+}
+.footer a {
+  color: #888;
+  font-weight: 700;
+}
+.footer .logo {
+  font-family: Recipekorea;
+  font-size: 22px;
+  font-weight: 700;
+  color: #999;
+  white-space: nowrap;
+}
+.footer .bullet {
+  display: inline-block;
+  width: 1px;
+  height: 12px;
+  margin: 0 20px;
+  background: #d6d6d6;
+}
+.footer .inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1360px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 60px 0;
+}
+.footer .inner .en {
+  width: 160px;
+  font-size: 19px;
+}
+/* 템플릿 추가분 — 로고 이미지 + 숙소명이 오른쪽 정보 칸을 덮던 것.
+   원본은 `.logo` 에 `nowrap` 을 걸고 `.en` 을 160px 로 고정했는데, 숙소명이 길면
+   (`제주 하이맘 키즈 가족 펜션 실버`) 160px 밖으로 그대로 흘러 `.con` 글자 위에 겹친다.
+   로고 칸이 내용만큼 자리를 차지하게(줄어들지 않게) 하고, 숙소명은 그 칸 안에서 줄을 바꾼다.
+   상한 300px — 로고 이미지 폭 정도에서 끊어 정보 칸이 지나치게 밀리지 않게 한다. */
+.footer .inner > .logo {
+  flex: 0 0 auto;
+  max-width: 300px;
+  white-space: normal;
+}
+.footer .inner > .logo img {
+  max-width: 100%;
+}
+.footer .inner > .logo .en {
+  width: auto;
+  word-break: keep-all;
+  line-height: 1.3;
+}
+/* 템플릿 추가분 — `.inner` 가 좌우 여백 0 이라 1360px 아래로 줄면 로고가 화면 왼쪽 끝에 붙는다(원본도 그렇다). */
+@media screen and (max-width: 1400px) {
+  .footer .inner {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}
+.footer .btn__tel {
+  padding: 15px 35px 15px 60px;
+  border-radius: 40px;
+  font-size: 20px;
+  font-weight: 700;
+  background-color: var(--color-secondary);
+  background-image: url('../images/common/icon_call.png');
+  background-repeat: no-repeat;
+  background-position: 35px center;
+  color: #eee;
+  position: relative;
+}
+.footer .con {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  margin-left: 75px;
+  font-size: 14px;
+}
+.footer .con .link__wrap {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+  font-size: 16px;
+  margin-top: 20px;
+}
+
+.traffic_bg {
+  position: absolute;
+  height: 500px;
+  width: 100%;
+  top: 150px;
+  z-index: -1;
+}
+.main-visual {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.s_visual_box {
+  width: inherit;
+}
+
+.s_visual_box.swiper-container {
+  height: 100%;
+}
+.s_visual_box .swiper-slide {
+  border-radius: 2em;
+  height: 640px;
+}
+
+.sub02-con-2 .swiper__sub02 {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.sub02-con-3 .swiper__sub02 {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.swiper__sub02 .swiper-button-lock {
+  display: block;
+}
+
+.main-visual__wrap {
+  position: relative;
+  width: 100%;
+  height: 0;
+  overflow: hidden;
+  padding-bottom: 45%;
+  z-index: 0;
+}
+
+.main-visual__wrap .util-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  z-index: 1;
+  transform: translateX(-50%);
+  width: 480px;
+  height: 65px;
+  background-color: var(--color-secondary);
+}
+/* 외경 arrow */
+.main-visual__wrap .view {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  z-index: 1;
+  transform: translateX(-50%);
+  width: 480px;
+  height: 65px;
+  background-color: var(--color-secondary);
+}
+.main-visual__wrap .swiper-button-stop {
+  width: 8px;
+  height: 12px;
+  cursor: pointer;
+  background-image: url('../images/common/icon_stop.png');
+}
+
+.main-visual__wrap .swiper-button-stop.on {
+  background-image: url('../images/common/icon_play.png');
+}
+.main-visual__wrap .swiper-button-next,
+.main-visual__wrap .swiper-button-prev {
+  position: relative;
+  inset: 0;
+  margin: 0 10px;
+}
+.main-visual__wrap .swiper-button-next::after,
+.main-visual__wrap .swiper-button-prev::after {
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+}
+.main-visual__wrap .swiper-button-prev {
+  margin-left: 0;
+}
+/* ⚠️ 원본은 폭을 `45px` 로 **고정**해 뒀다. `1 / 9` 는 들어가지만
+   `15 / 28` 처럼 두 자리가 되면 **분수가 두 줄로 내려앉는다**(컨트롤 줄이 찌그러진다).
+   사진 장수는 백오피스에서 오는 값이라 통제할 수 없으므로 내용에 맞춰 늘어나게 한다.
+   `min-width` 로 원본 폭을 하한으로 지켜 한 자리일 때의 간격은 그대로 둔다. */
+.main-visual__wrap .swiper-pagination {
+  position: relative;
+  inset: 0;
+  width: auto;
+  min-width: 45px;
+  white-space: nowrap;
+  color: #fff;
+}
+.main-visual__wrap .swiper-progress-bar {
+  position: relative;
+  width: 240px;
+  display: block;
+  z-index: 1;
+  height: 2px;
+  margin: 0 10px;
+}
+.main-visual__wrap .swiper-progress-bar .slide_progress-bar {
+  position: absolute;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.3);
+  width: auto;
+  clear: both;
+  opacity: 0;
+  inset: 0;
+}
+.main-visual__wrap .swiper-progress-bar .slide_progress-bar:after {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: #fff;
+  height: 100%;
+  width: 0;
+  content: '';
+  transition: 0.1s width linear;
+}
+.main-visual__wrap .swiper-progress-bar.active .slide_progress-bar {
+  opacity: 1;
+}
+.main-visual__wrap .swiper-progress-bar.animate .slide_progress-bar:after {
+  transition: width linear;
+  transition-delay: unset;
+  width: 100%;
+  transition-duration: 5s;
+}
+
+.main-visual .swiper-container,
+.main-visual .swiper-slide {
+  height: 100%;
+}
+
+.sub02-con-2 .swiper-container,
+.sub02-con-2 .swiper-slide {
+  height: 100%;
+  border-radius: 20px;
+}
+
+.main-visual .inner {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: #fff;
+  z-index: 1;
+}
+.main-visual .title {
+  font-size: 40px;
+  font-weight: 900;
+}
+.main-visual .desc {
+  margin-top: 5px;
+  font-size: 20px;
+}
+
+.main-con {
+  max-width: 1360px;
+  width: 100%;
+  margin: 0 auto;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+.main-con .title {
+  margin-top: 30px;
+  font-size: 32px;
+  font-weight: 500;
+}
+.main-con .title {
+  font-family: var(--font-ko-main), sans-serif;
+}
+.main-con .title .bold {
+  font-weight: 700;
+}
+.main-con .desc {
+  margin-top: 15px;
+  color: #555;
+}
+.main-con .badge {
+  display: inline-block;
+  position: relative;
+  height: 32px;
+  padding: 0 18px;
+  border-radius: 20px;
+  font-weight: 700;
+  line-height: 32px;
+  color: #fff;
+}
+
+.main-con .badge .ico {
+  position: absolute;
+  width: 35px;
+  height: 35px;
+  top: -29px;
+  left: 48px;
+}
+
+.main-con .badge .ico1 {
+  position: absolute;
+  width: 35px;
+  height: 32px;
+  top: -25px;
+  left: 38px;
+}
+
+.main-con .badge .ico3 {
+  position: absolute;
+  width: 35px;
+  height: 32px;
+  top: -25px;
+  left: 52px;
+}
+
+.main-con .badge .ico3 {
+  position: absolute;
+  width: 35px;
+  height: 32px;
+  top: -25px;
+  left: 52px;
+}
+
+.main-con .badge .ico4 {
+  position: absolute;
+  width: 35px;
+  height: 32px;
+  top: -25px;
+  left: 52px;
+}
+
+.main-con .badge .ico5 {
+  position: absolute;
+  width: 27px;
+  height: 40px;
+  top: -34px;
+  left: 49px;
+}
+.main-con .badge .ico6 {
+  position: absolute;
+  width: 32px;
+  height: 32px;
+  top: -27px;
+  left: 31px;
+}
+.main-con .badge .ico7 {
+  position: absolute;
+  width: 32px;
+  height: 32px;
+  top: -27px;
+  left: 31px;
+}
+.main-con .badge .ico8 {
+  position: absolute;
+  width: 32px;
+  height: 32px;
+  top: -27px;
+  left: 40px;
+}
+.main-con-1 {
+  margin-top: 120px;
+  margin-bottom: 160px;
+  text-align: center;
+}
+.main-con-1 .badge {
+  margin-top: 100px;
+  background-color: #ff7162;
+}
+
+.main-con-1 .img {
+  height: 320px;
+}
+
+.main-con-1 .img div {
+  width: inherit;
+  height: inherit;
+}
+.main-con-2 {
+  padding-top: 200px;
+  padding-bottom: 170px;
+}
+.main-con-2.sub02 {
+  padding-top: 280px;
+  padding-bottom: 280px;
+}
+.main-con-2__wrap {
+  position: relative;
+  overflow: hidden;
+}
+.main-con-2__wrap.sub02 .title {
+  color: #333;
+}
+.main-con-2__wrap.sub02 .desc {
+  color: #555;
+}
+.main-con-2__wrap.sub02::before {
+  display: none;
+}
+.main-con-2__wrap::before {
+  position: absolute;
+  inset: 0;
+  right: 50%;
+  z-index: -1;
+  background-image: url('../images/common/main_bg01.png');
+  background-position: right 50% top 50%;
+  background-repeat: no-repeat;
+  background-size: cover;
+  content: '';
+}
+.main-con-2__wrap .swiper-con-2 {
+  position: absolute;
+  top: 50%;
+  left: 40%;
+  right: 0;
+  transform: translateY(-50%);
+  overflow: hidden;
+}
+
+.main-con-2__wrap .swiper-con-2 .swiper-slide {
+  max-width: 370px;
+  padding-top: 42%;
+  border-radius: 60px;
+  border: 1px solid #eee;
+  overflow: hidden;
+  cursor: pointer;
+}
+.main-con-2__wrap .swiper-con-2 .swiper-slide:hover .poa {
+  display: flex;
+}
+.main-con-2__wrap .swiper-con-2 .swiper-slide .img {
+  position: absolute;
+  inset: 0;
+}
+.main-con-2__wrap .swiper-con-2 .swiper-slide .img img {
+  height: 100%;
+  -o-object-fit: cover;
+  object-fit: cover;
+}
+.main-con-2__wrap .swiper-con-2 .swiper-slide .text-box {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 35px 0;
+  background-color: #fff;
+  text-align: center;
+}
+.main-con-2__wrap .swiper-con-2 .swiper-slide .text-box .label {
+  position: absolute;
+  top: -25px;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 50px;
+  padding: 0 20px;
+  color: #fff;
+  border-radius: 20px;
+
+  /* ⚠️ 템플릿 추가분 — 원본은 `display:flex` 로 가운데 정렬만 하고 **넘침을 막지 않는다.**
+     원본 객실명이 짧다는 전제였는데(`오렌지`), 실제로는 「수박(독채/침실2+키즈룸1+거실+
+     주방+욕실2)」처럼 긴 이름이 들어와 50px 알약 밖으로 글자가 삐져나온다.
+     백오피스 객실명 길이는 통제할 수 없으므로 **한 줄로 고정하고 넘치면 `…`** 로 자른다.
+     `display:flex` 는 자식이 없는 텍스트 노드에 `text-overflow` 를 못 걸어
+     `block` + `line-height` 로 바꿨다 — 가운데 정렬 결과는 같다.
+     (사용자 판단 2026-09-16) */
+  display: block;
+  max-width: calc(100% - 40px);
+  line-height: 50px;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.main-con-2__wrap .swiper-con-2 .swiper-slide:nth-child(3n + 1) .text-box .label {
+  background-color: #fbb419;
+}
+.main-con-2__wrap .swiper-con-2 .swiper-slide:nth-child(3n + 2) .text-box .label {
+  background-color: #ff7162;
+}
+.main-con-2__wrap .swiper-con-2 .swiper-slide:nth-child(3n) .text-box .label {
+  background-color: #43b3d9;
+}
+.main-con-2__wrap .swiper-con-2 .swiper-slide .text-box .title {
+  font-weight: 700;
+  font-size: 20px;
+}
+.main-con-2__wrap .swiper-con-2 .swiper-slide .poa {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  position: absolute;
+  inset: 0;
+  text-align: center;
+}
+.main-con-2__wrap .swiper-con-2 .swiper-slide .poa .title {
+  font-size: 24px;
+  font-weight: 500;
+  color: #fff;
+}
+.main-con-2__wrap .swiper-con-2 .swiper-slide .poa .desc {
+  margin-top: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #fff;
+}
+.main-con-2__wrap .swiper-con-2 .swiper-slide:nth-child(3n + 1) .poa {
+  background-color: rgba(251, 180, 25, 0.9);
+}
+.main-con-2__wrap .swiper-con-2 .swiper-slide:nth-child(3n + 2) .poa {
+  background-color: rgba(255, 113, 98, 0.9);
+}
+.main-con-2__wrap .swiper-con-2 .swiper-slide:nth-child(3n) .poa {
+  background-color: rgba(67, 179, 217, 0.9);
+}
+.main-con-2__wrap .swiper-con-2 .swiper-button-next,
+.main-con-2__wrap .swiper-con-2 .swiper-button-prev {
+  position: relative;
+  inset: 0;
+  margin: 0;
+}
+.main-con-2__wrap .swiper-con-2 .swiper-button-next::after,
+.main-con-2__wrap .swiper-con-2 .swiper-button-prev::after {
+  font-weight: 700;
+  font-size: 16px;
+  color: #fff;
+}
+.main-con-2__wrap .swiper-con-2 .swiper-button-next {
+  margin-left: 20px;
+}
+.main-con-2__wrap .swiper-con-2 .button__wrap {
+  display: flex;
+  margin-top: 20px;
+}
+.main-con-2__wrap .swiper-con-2 .button__wrap.sub02 .swiper-button-next::after,
+.main-con-2__wrap .swiper-con-2 .button__wrap.sub02 .swiper-button-prev::after {
+  color: var(--color-secondary);
+}
+.main-con-2 .badge {
+  background-color: #fbb419;
+}
+.main-con-2 .title {
+  color: #fff;
+}
+.main-con-2 .desc {
+  margin-bottom: 75px;
+  color: #fff;
+}
+.main-con-3 {
+  padding: 180px 20px;
+  text-align: center;
+  background-image: url('../images/common/main_bg03.png');
+  background-position: center 0;
+}
+.main-con-3.sub03 {
+  padding-bottom: 150px;
+}
+.main-con-3 .badge {
+  background-color: #43b3d9;
+}
+.main-con-3 .item {
+  width: 25%;
+  text-align: center;
+}
+.main-con-3 .item .icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  width: 120px;
+  height: 120px;
+  margin: 0 auto;
+  border-radius: 50%;
+}
+.main-con-3 .item .icon .num {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  bottom: -16px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 14px;
+  font-weight: 700;
+}
+.main-con-3 .item .icon img {
+  width: auto;
+}
+.main-con-3 .item__wrap {
+  display: flex;
+  margin-top: 50px;
+}
+.main-con-3 .item__title {
+  margin-top: 26px;
+  font-size: 24px;
+  font-weight: 500;
+}
+.main-con-3 .item__desc {
+  margin-top: 16px;
+  font-size: 16px;
+  color: #555;
+
+  /* ⚠️ 템플릿 추가분 — 원본에는 없다.
+     원본 index 카드의 설명은 한 줄짜리 짧은 태그라인이지만, 백오피스에는 그 문구를
+     받을 슬롯이 없어 시설 상세 본문(`facilities[].description`)을 그대로 쓴다.
+     `.item` 이 `width:25%` 라 길면 카드마다 높이가 달라져 줄이 무너진다. */
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.main-con-3 .item.yellow .icon {
+  border: 1px solid #fbb419;
+}
+.main-con-3 .item.yellow .icon .num {
+  background-color: #fef0d1;
+  color: #fbb419;
+}
+.main-con-3 .item.yellow .item__title {
+  color: #fbb419;
+}
+.main-con-3 .item.orange .icon {
+  border: 1px solid #ff7162;
+}
+.main-con-3 .item.orange .icon .num {
+  background-color: #fef1f0;
+  color: #ff7162;
+}
+.main-con-3 .item.orange .item__title {
+  color: #ff7162;
+}
+.main-con-3 .item.skyblue .icon {
+  border: 1px solid #43b3d9;
+}
+.main-con-3 .item.skyblue .icon .num {
+  background-color: #eef8fc;
+  color: #43b3d9;
+}
+.main-con-3 .item.skyblue .item__title {
+  color: #43b3d9;
+}
+.main-con-3 .item.deppblue .icon {
+  border: 1px solid #253b70;
+}
+.main-con-3 .item.deppblue .icon .num {
+  background-color: #e9ebf0;
+  color: #253b70;
+}
+.main-con-3 .item.deppblue .item__title {
+  color: #253b70;
+}
+.main-con-4 {
+  text-align: center;
+  position: relative;
+  width: 100%;
+  height: 0;
+  padding-bottom: 30%;
+}
+.a_ladnscape {
+  padding-bottom: 10% !important;
+}
+.main-con-4__wrap {
+  padding: 165px 0;
+  background-image: url('../images/common/main_bg02.png');
+  background-position: 0 0;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+.main-con-4__wrap.sub02 {
+  padding-bottom: 50px;
+  background: none;
+
+  /* ⚠️ 템플릿 추가분 — 원본에는 없다.
+     원본 view.html 에서는 이 블록이 **서브 히어로 바로 아래 첫 섹션**이라
+     `.main-con-4__wrap` 의 `padding: 165px 0` 이 필요했다. 합본에서는 위에
+     소개 그리드(`.sub-con-img__wrap` 의 `margin-bottom: 150px`)가 오므로
+     150 + 165 = **315px** 짜리 빈 띠가 생긴다. 위 여백만 없앤다.
+     ⚠️ `.sub02` 는 main.html 에만 붙는다 — index 의 Landscape(`.main-con-4__wrap`)는
+        밤하늘 배경이 있는 별개 규격이라 영향받지 않는다.
+     (사용자 판단 2026-09-16) */
+  padding-top: 0;
+}
+.main-con-4__wrap.sub02 .title {
+  margin-bottom: 0;
+  color: #333;
+}
+.main-con-4 .badge {
+  background-color: #253b70;
+}
+.main-con-4 .title {
+  margin-bottom: 50px;
+  color: #fff;
+}
+.main-con-4 .swiper-pagination-progressbar {
+  position: relative;
+  height: 3px;
+  margin-top: 10px;
+  background: rgba(255, 255, 255, 0.25);
+}
+.main-con-4 .swiper-pagination-progressbar .swiper-pagination-progressbar-fill {
+  background: rgb(255, 255, 255);
+}
+.main-con-4 .landscape {
+  position: absolute;
+  top: 135px;
+  left: 5%;
+  width: 90%;
+  height: 90%;
+}
+
+.main-con-4 .landscape .icon__wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+.main-con-4 .landscape .icon__wrap img {
+  width: auto;
+  opacity: 0.9;
+}
+.main-con-4 .landscape .icon__wrap img:nth-child(1) {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+.main-con-4 .landscape .icon__wrap img:nth-child(2) {
+  position: absolute;
+  top: 60%;
+  left: 47%;
+}
+.main-con-4 .landscape .icon__wrap img:nth-child(3) {
+  position: absolute;
+  top: 20%;
+  right: 5px;
+}
+.landscape {
+  height: 500px;
+}
+.landscape .swiper-container {
+  overflow: hidden;
+}
+.landscape .swiper-container,
+.landscape .swiper-slide {
+  height: 90%;
+  border-radius: 2em;
+}
+
+.main-con-5 {
+  padding-top: 180px;
+  padding-bottom: 150px;
+}
+.main-con-5.sub05 {
+  padding-top: 150px;
+  padding-bottom: 50px;
+  text-align: center;
+}
+.main-con-5.sub05 .map {
+  display: none;
+}
+.main-con-5__wrap {
+  position: relative;
+}
+.main-con-5__wrap > .map {
+  position: absolute;
+  inset: 0 0 0 50%;
+  z-index: 1;
+}
+.main-con-5__wrap > .map .root_daum_roughmap {
+  width: 100%;
+  height: 100%;
+}
+.main-con-5__wrap > .map .root_daum_roughmap .wrap_map {
+  height: 100%;
+}
+
+.main-con-5__wrap > .map .root_daum_roughmap .wrap_controllers {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 1;
+}
+.main-con-5 .badge {
+  background-color: #ff7162;
+}
+.main-con-5 .title {
+  margin-bottom: 20px;
+}
+.main-con-5 .label-text {
+  display: flex;
+  align-items: center;
+  margin-top: 12px;
+}
+.main-con-5 .label-text .label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 96px;
+  height: 32px;
+  margin-right: 25px;
+  border: 2px solid #fbb419;
+  border-radius: 20px;
+  font-size: 16px;
+  color: #fbb419;
+}
+.main-con-5 .label-text .label.tel {
+  border: 2px solid #43b3d9;
+  color: #43b3d9;
+}
+.main-con-5 .label-text .text {
+  color: #555;
+  font-size: 16px;
+  font-weight: 500;
+}
+.main-con-5 .link__wrap {
+  display: flex;
+  align-items: center;
+  margin-top: 80px;
+}
+
+.main-con-5 .link__wrap .bullet {
+  width: 1px;
+  height: 50px;
+  margin: 0 50px;
+  background-color: #aaa;
+}
+.main-con-5 .link__wrap a {
+  padding-left: 50px;
+  background-position: 0 center;
+  background-repeat: no-repeat;
+  font-size: 16px;
+}
+.main-con-5 .link__wrap a .eng {
+  color: #bbb;
+}
+.main-con-5 .link__wrap a .ko {
+  color: #666;
+}
+.main-con-5 .link__wrap a.kakao {
+  background-image: url('../images/common/icon_kakao.png');
+}
+.main-con-5 .link__wrap a.reservation {
+  position: relative;
+  background-image: url('../images/common/icon_calendar_black.png');
+}
+.main-con-7 {
+  margin-bottom: 50px;
+  text-align: center;
+}
+.main-con-7 .title {
+  font-size: 32px;
+  font-weight: 500;
+}
+.main-con-7 .btn-more {
+  margin: 0 auto 100px;
+  font-size: 14px;
+}
+.main-con-8 {
+  padding-bottom: 50px !important;
+}
+.main-con-9 {
+  margin-bottom: 100px;
+}
+.main-con-9 .top {
+  display: flex;
+  align-items: center;
+  height: 56px;
+  padding-left: 25px;
+  background-color: #eee;
+  font-size: 24px;
+}
+.main-con-9 .bottom {
+  padding: 35px 25px;
+  color: #555;
+  line-height: 1.5;
+}
+.main-con-9 .bottom .bold {
+  font-weight: 700;
+}
+.main-con-10 {
+  padding-top: 150px;
+  text-align: center;
+}
+.main-con-10 .badge {
+  background-color: #ff7162;
+}
+.main-con-11 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+  margin-top: 70px;
+  margin-bottom: 150px;
+}
+.main-con-11 .item {
+  padding: 12px 12px 35px;
+  box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.09);
+  border-radius: 20px;
+  text-align: center;
+}
+.main-con-11 .item .label {
+  display: inline-block;
+  height: 40px;
+  margin-top: -20px;
+  padding-left: 20px;
+  padding-right: 20px;
+  line-height: 40px;
+  border-radius: 20px;
+  font-size: 16px;
+  color: #fff;
+}
+.main-con-11 .item .label.yellow {
+  background-color: #fbb419;
+}
+.main-con-11 .item .label.pink {
+  background-color: #ff7162;
+}
+.main-con-11 .item .label.skyblue {
+  background-color: #43b3d9;
+}
+.main-con-11 .item .label.blue {
+  background-color: #253b70;
+}
+.main-con-11 .item .title {
+  font-size: 32px;
+  font-weight: 500;
+}
+.main-con-11 .item .desc {
+  font-size: 16px;
+  color: #555;
+}
+.main-con-12 {
+  padding-bottom: 150px;
+  position: relative;
+  color: #fff;
+}
+.main-con-12 .map .root_daum_roughmap {
+  width: 100%;
+}
+.main-con-12 .label-text {
+  display: flex;
+  align-items: center;
+  margin: 40px 30px;
+}
+.main-con-12 .label-text__wrap {
+  display: flex;
+  justify-content: center;
+}
+.main-con-12 .label-text .label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 100px;
+  height: 32px;
+  margin-right: 30px;
+  border-radius: 20px;
+}
+.main-con-12 .label-text .label.address {
+  background-color: #fbb419;
+}
+.main-con-12 .label-text .label.tel {
+  background-color: #43b3d9;
+}
+
+.sub-navi {
+  overflow-x: hidden;
+  position: relative;
+  z-index: 1;
+  max-width: 1360px;
+  width: 100%;
+  height: 120px;
+  margin: -30px auto 0;
+  background-color: var(--color-primary);
+  /* box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15); */
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.sub-navi::-webkit-scrollbar {
+  display: none;
+}
+.sub-navi ul {
+  height: 60px;
+  margin: 0;
+  line-height: 60px;
+  text-align: center;
+  /* padding:0 30px; */
+}
+
+.sub-navi li {
+  display: inline-block;
+}
+
+.sub-navi .bullet {
+  display: inline-block;
+  margin: -9px 27px;
+  width: 2px;
+  height: 28px;
+  background-color: #eee;
+}
+.sub-navi a {
+  font-size: 16px;
+  font-weight: 500;
+  color: #222;
+}
+.sub-navi a.on {
+  color: var(--color-secondary);
+}
+
+.sub-navi .home {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 60px;
+  height: 60px;
+  background-color: var(--color-secondary);
+}
+.sub-navi .home img {
+  width: auto;
+}
+
+.sub-visual {
+  position: relative;
+  height: 400px;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+.sub-visual .inner {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: #fff;
+}
+.sub-visual .title {
+  font-size: 40px;
+  font-weight: 900;
+}
+.sub-visual .desc {
+  margin-top: 5px;
+  font-size: 20px;
+}
+
+.sub01-con-1__wrap {
+  position: relative;
+  padding-top: 150px;
+  background-color: #eee;
+}
+.sub01-con-1__wrap::after {
+  position: absolute;
+  top: -66px;
+  left: 50%;
+  transform: rotate(0);
+  animation: rotate-move 10s linear infinite;
+  width: 132px;
+  height: 132px;
+  margin-left: -50px;
+  background-image: url('../images/common/icon_sub01_1.png');
+  background-repeat: no-repeat;
+  background-position: 0 0;
+  content: '';
+}
+
+.sub02-con-1 {
+  position: relative;
+  margin-bottom: 160px;
+}
+.sub02-con-1 .img::before {
+  position: absolute;
+  inset: 0;
+  left: 20px;
+  right: 20px;
+  background-color: rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+  content: '';
+}
+.sub02-con-1 .btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  pointer-events: none;
+  width: 120px;
+  height: 120px;
+  padding-top: 30px;
+  text-align: center;
+  color: #fff;
+  border-radius: 50%;
+  background-color: var(--color-secondary);
+  background-image: url('../images/common/icon_more.png');
+  background-repeat: no-repeat;
+  background-position: 50% 20px;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.sub02-con-2 {
+  position: relative;
+  width: 100%;
+  height: 0;
+  padding-bottom: 46%;
+  margin-top: 30px;
+}
+.sub02-con-2 .swiper-button-next,
+.sub02-con-2 .swiper-rtl .swiper-button-prev {
+  right: -40px;
+}
+.sub02-con-2 .swiper-button-prev,
+.sub02-con-2 .swiper-rtl .swiper-button-next {
+  left: -40px;
+}
+.sub02-con-2 .swiper-button-next:after,
+.sub02-con-2 .swiper-button-prev:after {
+  font-size: 16px;
+  font-weight: 700;
+  color: #333;
+}
+
+.sub02-con-3 {
+  padding-top: 115px;
+  text-align: center;
+}
+.sub02-con-3 .title {
+  margin-top: 0;
+  color: var(--color-secondary);
+}
+
+.sub03-con-1 {
+  position: relative;
+  z-index: 1;
+  margin-top: -50px;
+  padding-bottom: 80px;
+  text-align: center;
+}
+.sub03-con-1 .icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  width: 120px;
+  height: 120px;
+  margin: 0 auto;
+  border-radius: 50%;
+  border: 1px solid var(--color-secondary);
+  background-color: var(--color-primary);
+}
+/* 스폐셜 오렌지 */
+.sub03-con-1 .icon2 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  width: 120px;
+  height: 120px;
+  margin: 0 auto;
+  border-radius: 50%;
+  border: 1px solid var(--color-secondary);
+  background-color: var(--color-primary);
+}
+.sub03-con-1 .icon2 .num2 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  position: absolute;
+  bottom: -16px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: color-mix(in srgb, var(--color-secondary) 12%, #fff);
+  color: var(--color-secondary);
+  border-radius: 50%;
+  font-size: 14px;
+  font-weight: 700;
+}
+.sub03-con-1 .title2 {
+  color: var(--color-secondary);
+  font-size: 32px;
+  font-weight: 500;
+  margin-top: 30px;
+}
+
+/* 스폐셜 스카이블루 */
+.sub03-con-1 .icon3 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  width: 120px;
+  height: 120px;
+  margin: 0 auto;
+  border-radius: 50%;
+  border: 1px solid var(--color-secondary);
+  background-color: var(--color-primary);
+}
+.sub03-con-1 .icon3 .num3 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  position: absolute;
+  bottom: -16px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: color-mix(in srgb, var(--color-secondary) 12%, #fff);
+  color: var(--color-secondary);
+  border-radius: 50%;
+  font-size: 14px;
+  font-weight: 700;
+}
+.sub03-con-1 .title3 {
+  color: var(--color-secondary);
+  font-size: 32px;
+  font-weight: 500;
+  margin-top: 30px;
+}
+
+/* 스폐셜 딥블루 */
+.sub03-con-1 .icon4 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  width: 120px;
+  height: 120px;
+  margin: 0 auto;
+  border-radius: 50%;
+  border: 1px solid var(--color-secondary);
+  background-color: var(--color-primary);
+}
+.sub03-con-1 .icon4 .num4 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  position: absolute;
+  bottom: -16px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: color-mix(in srgb, var(--color-secondary) 12%, #fff);
+  color: var(--color-secondary);
+  border-radius: 50%;
+  font-size: 14px;
+  font-weight: 700;
+}
+.sub03-con-1 .title4 {
+  color: var(--color-secondary);
+  font-size: 32px;
+  font-weight: 500;
+  margin-top: 30px;
+}
+
+.sub03-con-1 .icon .num {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  position: absolute;
+  bottom: -16px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: color-mix(in srgb, var(--color-secondary) 12%, #fff);
+  color: var(--color-secondary);
+  border-radius: 50%;
+  font-size: 14px;
+  font-weight: 700;
+}
+.sub03-con-1 .title {
+  color: var(--color-secondary);
+  font-size: 32px;
+  font-weight: 500;
+}
+.sub03-con-1 .desc {
+  color: #555;
+  font-size: 16px;
+}
+/* ⚠️ **시설 아이콘은 `<img>` 가 아니라 마스크로 칠한다.**
+   `icon_1~4.png` 는 **100% 단색 실루엣**이다(색군 1개 — 노랑/코랄/하늘/네이비).
+   그대로 `<img>` 로 깔면 색이 그림에 구워져 있어, 원 테두리·번호·제목이
+   `--color-secondary` 를 따라가도 **가운데 아이콘만 원래 색으로 남아 어긋난다.**
+
+   단색이라 실루엣만 쓰면 되므로 `mask-image` 로 모양을 따고 배경색을 토큰으로 칠한다.
+   그러면 아이콘까지 테마색을 따르고 테두리와 정확히 같은 색이 된다.
+   ⚠️ 마스크 URL 은 시설마다 다르므로 매퍼가 인라인 style 로 넣는다.
+   ⚠️ index 의 Special Point 는 **알록달록 영역**이라 그대로 `<img>` 다 —
+      같은 파일을 쓰지만 거기서는 색이 4주기로 도는 게 의도다. */
+.sub03-con-1 .ico {
+  display: block;
+  width: 60px;
+  height: 60px;
+  background-color: var(--color-secondary);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+
+.sub-con-img__wrap {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  position: relative;
+  gap: 25px;
+  margin-bottom: 150px;
+}
+.sub-con-img__wrap .icon__wrap {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.sub-con-img__wrap .icon__wrap img {
+  position: absolute;
+  width: auto;
+}
+.sub-con-img__wrap .icon__wrap img:nth-child(1) {
+  top: -40px;
+  left: -40px;
+}
+.sub-con-img__wrap .icon__wrap img:nth-child(2) {
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.sub-con-img__wrap .icon__wrap img:nth-child(3) {
+  top: 200px;
+  right: -40px;
+}
+
+.sub-con-img__wrap .img {
+  border-radius: 20px;
+  height: 364px;
+}
+
+.sub-table {
+  padding: 60px 20px 100px;
+}
+.sub-table .table__inner {
+  overflow-x: auto;
+}
+.sub-table .table__inner table {
+  width: 1320px;
+  /* table-layout: fixed; */
+  text-align: center;
+  border-collapse: collapse;
+}
+.sub-table .table__inner table tr {
+  border-bottom: 1px solid #fff;
+}
+.sub-table .table__inner table tr:last-child {
+  border-bottom: none;
+}
+.sub-table .table__inner table th {
+  padding: 5px 0;
+  background-color: var(--color-secondary);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 400;
+  border-right: 1px solid #fff;
+  width: auto;
+}
+.sub-table .table__inner table th:last-child {
+  border-right: none;
+}
+.sub-table .table__inner table td {
+  /* padding: 10px 0;
+    background-color: #e9ebf0;
+    color: #253b70;
+    font-size: 14px;
+    font-weight: 400;
+    border-right: 1px solid #fff; */
+  font-size: 14px;
+  letter-spacing: -1px;
+  padding: 8px 0px;
+  color: #888;
+  word-break: break-all;
+  transition: all 0.2s;
+  vertical-align: middle;
+  text-align: center;
+  box-sizing: border-box;
+  border-right: 1px solid #dcdcdc;
+  border-bottom: 1px solid #dcdcdc;
+}
+.sub-table .table__inner table td:last-child {
+  border-right: none;
+}
+.sub-table .table__inner table .bdrn {
+  border-right: none;
+}
+.sub-table .table__footer {
+  margin-top: 25px;
+  font-size: 16px;
+  color: #333;
+  text-align: center;
+}
+.sub-table .table__footer .bold {
+  font-weight: 700;
+}
+
+.m_visible {
+  display: none !important;
+}
+
+/* table */
+.for_pc {
+  display: block;
+}
+
+.for_m {
+  display: none;
+}
+
+/* 슬라이드 버튼 */
+
+.main-con-2__wrap .swiper-button-next:after,
+.main-con-2__wrap .swiper-button-prev:after {
+  color: #fff;
+  font-size: 20px;
+}
+
+.main-con-2__wrap .swiper-button-next,
+.main-con-2__wrap .swiper-button-prev {
+  top: 93%;
+}
+
+.main-con-2__wrap .swiper-button-prev {
+  left: 40%;
+}
+
+.main-con-2__wrap .swiper-button-next {
+  right: 56%;
+}
+
+.sub02-con-2 .swiper-button-next:after,
+.sub02-con-2 .swiper-button-prev:after {
+  color: var(--color-secondary);
+  font-weight: 900;
+  font-size: 20px;
+}
+
+.special_box .swiper-button-next:after,
+.special_box .swiper-button-prev:after {
+  color: var(--color-secondary);
+  font-weight: 900;
+  font-size: 20px;
+}
+
+@media screen and (max-width: 1024px) {
+  .main-con-2__wrap .swiper-button-next,
+  .main-con-2__wrap .swiper-button-prev {
+    top: 90%;
+  }
+
+  .main-con-2__wrap .swiper-button-next:after,
+  .main-con-2__wrap .swiper-button-prev:after {
+    color: var(--color-secondary);
+    font-weight: 900;
+    font-size: 20px;
+  }
+  .main-con-2__wrap .swiper-button-prev {
+    left: 10px;
+  }
+
+  .main-con-2__wrap .swiper-button-next {
+    right: 10px;
+  }
+}
+
+/* 카카오 */
+.ft_kakao {
+  position: fixed;
+  bottom: 120px;
+  z-index: 9;
+  background: transparent;
+  right: 103px;
+  width: 70px;
+}
+.ft_kakao img {
+  width: 100%;
+}
+
+/* ⚠️ **태블릿 폭에서 대메뉴가 아래로 떨어지던 것을 고쳤다.**
+   원본은 이 자리에 `.header .menu { gap: 50px }` 를 썼는데 **`.menu` 라는 클래스가
+   마크업 어디에도 없다** — 고치려다 클래스를 잘못 짚어 규칙이 죽어 있었다.
+
+   계산해 보면 이렇다. `.hd_cont ul` 은 `calc(100% - 300px)` 이고 `.depth1` 은
+   좌우 50px 씩이다. 대메뉴 6개의 글자 폭 합이 약 358px 이므로
+   필요한 폭 = 358 + 50×2×6 = 958px, 여기에 로고/예약 배지 몫 300px 를 더하면
+   **뷰포트 1258px** 이 있어야 한 줄에 들어간다. 그런데 모바일 전환은 **1024px** 이라
+   **1025~1258px 구간에서 마지막 항목(LOCATION)이 아래로 떨어진다.**
+
+   좌우 여백을 25px 로 줄이면 358 + 300 + 300 = 958px 라 1025px 에서도 넉넉히 들어간다. */
+@media screen and (max-width: 1360px) {
+  .hd_cont ul li.depth1 {
+    padding: 0 25px;
+  }
+}
+
+/* ⚠️ **소셜 버튼이 보일 때(`[data-social='on']`)만 메뉴 여백을 줄인다.**
+   메뉴는 x=300 부터 왼쪽 정렬이고 소셜 버튼은 오른쪽 absolute 라, 그대로 두면
+   LOCATION 끝과 네이버 아이콘이 1440px 에서 22px, 1100px 에서 18~30px 겹친다.
+   여백만 구간별로 줄여 겹침을 없앤다(헤더 높이·줄 수 불변). 소셜이 없으면 원래 그대로다.
+     ≥1492       보정 없음 (padding 50)
+     1361~1491   padding 50 → 36
+     1281~1360   보정 없음 (원래 25)
+     1181~1280   padding 25 → 18
+     1025~1180   메뉴 시작 300 → 260, 글자 16 → 15px, padding 13, 아이콘 26px·간격 8 */
+@media screen and (min-width: 1361px) and (max-width: 1491px) {
+  [data-social='on'] .hd_cont ul li.depth1 {
+    padding: 0 36px;
+  }
+}
+@media screen and (max-width: 1280px) {
+  [data-social='on'] .hd_cont ul li.depth1 {
+    padding: 0 18px;
+  }
+}
+@media screen and (max-width: 1180px) {
+  [data-social='on'] .hd_cont ul {
+    width: calc(100% - 260px);
+    font-size: 15px;
+  }
+  [data-social='on'] .hd_cont ul li.depth1 {
+    padding: 0 13px;
+  }
+  .hd_social {
+    gap: 8px;
+  }
+  .hd_social img {
+    height: 26px;
+  }
+}
+
+/* 모바일 헤더 소셜 버튼 — 로고와 햄버거 사이 빈칸(햄버거는 float + margin-left:105px 로
+   x=288 고정)에서 햄버거 왼쪽 10px 에 오른쪽 끝을 붙인다. `.aisde_inner`(relative, 폭 100%)
+   기준이라 right:calc(100% - 278px) 의 오른쪽 끝이 항상 x=278 — 아이콘이 1개여도 햄버거 옆에
+   붙고, 햄버거·실시간예약 아이콘 자리는 바뀌지 않는다. 크기는 햄버거(30×20)·예약 아이콘(30)에 맞춰 26px. */
+@media screen and (max-width: 1024px) {
+  .m_social {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    position: absolute;
+    top: 22px;
+    right: calc(100% - 278px);
+    z-index: 11;
+    height: 26px;
+  }
+  .m_social img {
+    display: block;
+    width: auto;
+    height: 26px;
+  }
+}
+
+@media screen and (max-width: 1024px) {
+  .hd_cont {
+    display: none;
+  }
+
+  .for_pc {
+    display: none;
+  }
+
+  .for_m {
+    display: block;
+  }
+
+  .ft_kakao {
+    bottom: 125px;
+    right: 20px;
+    width: 50px;
+  }
+  .ft_kakao.on {
+    bottom: 100px;
+  }
+
+  .aside {
+    display: block;
+  }
+  .header {
+    height: 70px;
+  }
+  .header .aside {
+    z-index: 99;
+  }
+  .header .logo {
+    float: left;
+    font-family: Recipekorea;
+    font-size: 22px;
+    font-weight: 700;
+    color: #253b70;
+    padding: 0;
+    width: 163px;
+  }
+  .aisde_inner {
+    z-index: 10;
+    max-width: 1800px;
+    width: 100%;
+    height: 80px;
+    margin: 0 auto;
+    padding: 0 20px;
+    /* 원본은 overflow-y:auto 라 실시간예약 아이콘(높이 80 + 위 여백 20)이 80px 를 넘쳐
+       모바일·태블릿 헤더 오른쪽에 스크롤바가 떴다 → 스크롤을 끈다 (2026-12-03 요청) */
+    overflow: visible;
+    position: relative;
+  }
+  .aside_box .depth1 {
+    height: 50px;
+    line-height: 50px;
+    font-weight: 900;
+    font-size: 20px;
+    color: #fff;
+    background-image: url('../images/common/icon_arrow04.png');
+    background-repeat: no-repeat;
+    background-position: right 20px top 50%;
+    background-size: 18px;
+    position: relative;
+    cursor: pointer;
+  }
+
+  .header .btn_menu {
+    width: 30px;
+    height: 20px;
+    background-image: url('../images/common/icon_menu.png');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    cursor: pointer;
+    float: left;
+    margin-top: 25px;
+    margin-left: 105px;
+  }
+
+  .header .btn_menu_reser {
+    width: 30px;
+    height: 13px;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    cursor: pointer;
+    float: right;
+    margin-top: 20px;
+    margin-right: 5px;
+  }
+  .aside_box ul.depth_list li {
+    height: 30px;
+    padding: 0 0 0 20px;
+    font-size: 14px;
+    line-height: 2em;
+    color: #797979;
+  }
+  .aside_box ul.depth_list {
+    display: none;
+  }
+
+  .aside_box ul.depth_list.on {
+    display: block;
+    padding: 0;
+  }
+
+  .aside .aside_box {
+    display: none;
+    position: absolute;
+    z-index: 99;
+    background-color: var(--color-secondary);
+    width: 100%;
+    height: 100%;
+    top: 0;
+    padding-top: 70px;
+    padding-left: 20px;
+  }
+  .aside .aside_box.on {
+    display: block;
+    position: fixed;
+    overflow: auto;
+  }
+  .aside_box .btn-close {
+    display: block;
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 18px;
+    height: 18px;
+    background-image: url('../images/common/icon_close.png');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+  }
+
+  .header ul {
+    display: block;
+  }
+
+  .m_visible {
+    display: flex !important;
+  }
+  table.m_visible {
+    display: table !important;
+  }
+  .m_hidden {
+    display: none !important;
+  }
+  body {
+    line-height: 1.6;
+  }
+  .btn__top {
+    bottom: 65px;
+    height: 50px;
+    right: 20px;
+    width: 50px;
+    padding-top: 15px;
+    font-size: 12px;
+    background-position: 50% 10px;
+    background-size: 25%;
+  }
+
+  .btn__top span {
+    top: 7px;
+  }
+
+  .aside_box ul.depth_list li a {
+    padding-left: 0;
+    font-size: 14px;
+    color: #fff;
+  }
+
+  .main-con-5 .label-text .text {
+    text-align: left;
+  }
+  .footer .inner {
+    flex-direction: column;
+    padding-bottom: 100px;
+    text-align: center;
+  }
+  .footer .con {
+    flex-direction: column;
+    margin-left: 0;
+  }
+  .footer .con .link__wrap {
+    margin-top: 20px;
+    justify-content: center;
+  }
+  .footer .con .text {
+    display: flex;
+    flex-direction: column;
+  }
+  .footer .con .text .bullet {
+    display: none;
+  }
+  .footer .con .copy {
+    margin-top: 20px;
+  }
+
+  .main-visual__wrap {
+    padding-bottom: 130%;
+  }
+
+  .main-visual .title {
+    font-size: 28px;
+    line-height: 1.2;
+  }
+  .main-visual .desc {
+    font-size: 14px;
+    line-height: 1.2;
+  }
+  .main-visual__wrap .util-box {
+    width: auto;
+    height: 50px;
+    left: 25px;
+    right: 25px;
+    transform: translateX(0);
+  }
+  .main-visual__wrap .swiper-progress-bar {
+    width: 120px;
+  }
+  .main-con .title {
+    margin-top: 20px;
+    font-size: 24px;
+  }
+  .main-con .desc {
+    font-size: 14px;
+  }
+  .main-con-1 {
+    margin-top: 40px;
+    margin-bottom: 50px;
+  }
+  .main-con-1.sub01 {
+    margin-bottom: 100px;
+  }
+  .main-con-1 .badge {
+    margin-top: 80px;
+  }
+  .main-con-2 {
+    padding-top: 80px;
+    padding-bottom: 30px;
+    text-align: center;
+  }
+
+  .main-con-2 .btn-more {
+    width: 135px;
+    height: 36px;
+    margin: 0 auto;
+  }
+  .main-con-2 .desc {
+    margin-bottom: 25px;
+  }
+  .main-con-2 .desc br {
+    display: none;
+  }
+
+  .main-con-2__wrap .swiper-con-2 {
+    overflow: hidden;
+    padding-bottom: 40px;
+  }
+
+  .main-con-2__wrap::before {
+    right: 0;
+    bottom: 30%;
+  }
+  .main-con-2__wrap .swiper-con-2 {
+    position: relative;
+    inset: 0;
+    transform: translateY(0);
+    margin-left: 60px;
+    margin-right: 60px;
+  }
+  .main-con-2__wrap .swiper-con-2 .swiper-slide {
+    max-width: 100%;
+    padding-top: 100%;
+  }
+  .main-con-2__wrap .swiper-con-2 .button__wrap {
+    margin: 0;
+  }
+  .main-con-2__wrap .swiper-con-2 .swiper-button-prev {
+    position: absolute;
+    top: 73%;
+    left: -40px;
+    right: auto;
+  }
+  .main-con-2__wrap .swiper-con-2 .swiper-button-next {
+    margin-left: 0;
+    position: absolute;
+    top: 73%;
+    right: -40px;
+    left: auto;
+  }
+  .main-con-2__wrap .swiper-con-2 .swiper-button-next::after,
+  .main-con-2__wrap .swiper-con-2 .swiper-button-prev::after {
+    color: var(--color-secondary);
+  }
+  .main-con-3 {
+    padding-top: 80px;
+    padding-bottom: 80px;
+    background-size: 250%;
+    background-repeat: no-repeat;
+  }
+  .main-con-3 .item__wrap {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-top: 30px;
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+  .main-con-3 .item {
+    width: 100%;
+  }
+  .main-con-3 .item__title {
+    font-size: 20px;
+  }
+  .main-con-3 .item__desc {
+    margin-top: 10px;
+    font-size: 14px;
+  }
+  .main-con-4 {
+    padding-bottom: 50%;
+  }
+
+  .a_ladnscape {
+    padding-bottom: 21% !important;
+  }
+  .main-con-4__wrap {
+    padding-top: 80px;
+    padding-bottom: 100px;
+    overflow: hidden;
+  }
+  .main-con-4 .swiper-pagination-progressbar {
+    margin-top: 0px;
+  }
+  .main-con-4 .landscape .icon__wrap img {
+    width: 50px;
+    height: 50px;
+  }
+  .main-con-4 .landscape .icon__wrap img:nth-child(1) {
+    top: 0;
+    left: 0;
+  }
+  .main-con-4 .landscape .icon__wrap img:nth-child(2) {
+    inset: auto 0 10px auto;
+  }
+  .main-con-4 .landscape .icon__wrap img:nth-child(3) {
+    display: none;
+  }
+  .main-con-5 {
+    padding-top: 80px;
+    padding-bottom: 30px;
+    text-align: center;
+  }
+  .main-con-5__wrap .map {
+    position: relative;
+    inset: 0;
+    height: 300px;
+    overflow: hidden;
+  }
+  .main-con-5 .label-text__wrap {
+    width: 380px;
+    margin: 0 auto;
+    padding: 10px;
+  }
+  .sub-visual {
+    height: 250px;
+    background-size: cover;
+  }
+  .sub-visual .title {
+    font-size: 30px;
+  }
+  .sub-navi {
+    width: auto;
+    /* width:fit-content; */
+    height: 40px;
+    margin-left: 20px;
+    margin-right: 20px;
+    position: relative;
+  }
+
+  .sub-navi ul {
+    line-height: 40px;
+    overflow: auto hidden;
+    white-space: nowrap;
+    margin: 0 auto;
+    text-align: center;
+    height: 40px;
+    padding: 0 30px;
+  }
+
+  .sub-navi-home {
+    position: absolute;
+    top: 0;
+    left: 0px;
+  }
+  .sub-navi .home {
+    width: 40px;
+    height: 40px;
+  }
+
+  .sub-navi .home img {
+    width: 15px;
+  }
+  .sub-navi .bullet {
+    height: 20px;
+    margin: -5px 16px;
+  }
+  .sub-navi a {
+    font-size: 14px;
+  }
+  .sub01-con-1__wrap {
+    padding-top: 80px;
+  }
+  .sub01-con-1__wrap::after {
+    top: -50px;
+    width: 100px;
+    height: 100px;
+    background-size: contain;
+  }
+  .sub-con-img__wrap {
+    grid-template-columns: repeat(1, 1fr);
+    margin-bottom: 100px;
+  }
+  .main-con-4__wrap.sub02 {
+    padding-bottom: 30px;
+    /* 위 PC 규칙과 같은 이유 — 모바일은 `.main-con-4__wrap` 이 `padding-top: 80px` 이다 */
+    padding-top: 0;
+  }
+  .sub-con-img__wrap .icon__wrap img {
+    width: 50px;
+    height: 50px;
+  }
+  .sub-con-img__wrap .img {
+    border-radius: 20px;
+    height: 250px;
+  }
+  .sub-con-img__wrap .icon__wrap img:nth-child(1) {
+    top: 0;
+    left: 0;
+  }
+  .sub-con-img__wrap .icon__wrap img:nth-child(2) {
+    top: 47%;
+    right: -20px;
+    left: auto;
+  }
+  .sub-con-img__wrap .icon__wrap img:nth-child(3) {
+    top: auto;
+    bottom: -30px;
+    right: 44%;
+  }
+
+  .sub02-con-2 {
+    padding-bottom: 69%;
+  }
+
+  .main-con-2__wrap.sub02 {
+    margin-bottom: 80px;
+  }
+  .main-con-2.sub02 {
+    padding-top: 80px;
+    padding-bottom: 30px;
+  }
+  .main-con-2__wrap .swiper-con-2 .swiper-slide .text-box .label {
+    width: 150px;
+    height: 42px;
+    font-size: 12px;
+    /* 위 `display:block` 전환에 맞춘 세로 가운데 정렬 (원본은 flex 라 불필요했다) */
+    line-height: 42px;
+  }
+  .main-con-2__wrap .swiper-con-2 .swiper-slide .text-box .title {
+    font-size: 14px;
+  }
+  .main-con-2__wrap .swiper-con-2 .swiper-slide .poa .title {
+    font-size: 18px;
+    letter-spacing: -2px;
+  }
+  .sub02-con-1 {
+    margin-bottom: 0;
+    padding: 0;
+  }
+  .sub02-con-1 .img::before {
+    display: none;
+    left: 0;
+    right: 0;
+  }
+  .sub02-con-1 .btn {
+    display: none;
+    width: 90px;
+    height: 90px;
+    font-size: 14px;
+    line-height: 1.2;
+    background-size: 20px;
+    background-position: center 15px;
+  }
+  .sub02-con-3 {
+    padding-top: 80px;
+  }
+  .sub02-con-3 .title {
+    margin-top: 0;
+  }
+  .sub02-con-2 {
+    margin-top: 40px;
+  }
+  .sub-table {
+    padding-top: 30px;
+    padding-bottom: 50px;
+  }
+  .sub02-con-2 .swiper-button-prev,
+  .sub02-con-2 .swiper-rtl .swiper-button-next {
+    left: 15px;
+  }
+  .sub02-con-2 .swiper-button-next,
+  .sub02-con-2 .swiper-rtl .swiper-button-prev {
+    right: 15px;
+  }
+  .sub03-con-1 {
+    padding-bottom: 40px;
+  }
+  .sub03-con-1 .icon {
+    width: 80px;
+    height: 80px;
+  }
+  .sub03-con-1 .ico {
+    width: 50px;
+    height: 50px;
+  }
+
+  /* 스폐셜이미지크기 */
+  .sub03-con-1 .icon2 {
+    width: 80px;
+    height: 80px;
+  }
+  .sub03-con-1 .icon3 {
+    width: 80px;
+    height: 80px;
+  }
+  .sub03-con-1 .icon4 {
+    width: 80px;
+    height: 80px;
+  }
+
+  .main-con-6 {
+    padding-top: 80px;
+  }
+  .main-con-7 {
+    margin-bottom: 25px;
+  }
+  .main-con-7 .btn-more {
+    margin-bottom: 100px;
+  }
+  .main-con-7 .title {
+    font-size: 20px;
+  }
+  .main-con-9 .top {
+    height: 40px;
+    padding-left: 15px;
+    font-size: 16px;
+  }
+  .main-con-9 .bottom {
+    padding: 25px 15px;
+    font-size: 14px;
+  }
+  .main-con-10 {
+    padding-top: 80px;
+  }
+  .main-con-11 {
+    grid-template-columns: repeat(1, 1fr);
+    margin-top: 40px;
+    margin-bottom: 100px;
+  }
+  .main-con-11 .item .label {
+    font-size: 14px;
+  }
+  .main-con-11 .item .title {
+    font-size: 20px;
+  }
+  .main-con-11 .item .desc {
+    font-size: 14px;
+  }
+  .main-con-5.sub05 {
+    padding-top: 80px;
+    padding-bottom: 30px;
+  }
+  .main-con-12 {
+    padding-bottom: 100px;
+  }
+  .main-con-12 .label-text {
+    margin: 0;
+    margin-bottom: 20px;
+  }
+  .main-con-12 .label-text:last-child {
+    margin-bottom: 0;
+  }
+  .main-con-12 .label-text__wrap {
+    margin-top: 20px;
+    flex-direction: column;
+  }
+  .main-con-12 .label-text .text {
+    font-size: 14px;
+  }
+  .bottom-bar {
+    display: flex;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 11;
+    height: 50px;
+  }
+  .bottom-bar a {
+    width: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+  }
+  .bottom-bar a::before {
+    margin-right: 10px;
+    background-repeat: no-repeat;
+    background-position: 0 0;
+    background-size: contain;
+    content: '';
+  }
+  .bottom-bar a:nth-child(1) {
+    background-color: var(--color-secondary);
+  }
+  .bottom-bar a:nth-child(1)::before {
+    width: 15px;
+    height: 16px;
+    background-image: url('../images/common/icon_call.png');
+  }
+  .bottom-bar a:nth-child(2) {
+    background-color: #253b70;
+  }
+  .bottom-bar a:nth-child(2)::before {
+    width: 20px;
+    height: 20px;
+    background-image: url('../images/common/icon_calendar.png');
+  }
+  .sub-table .table__inner table {
+    width: 100%;
+    table-layout: fixed;
+  }
+  .sub-table .table__inner table th {
+    padding: 10px 0;
+    width: auto;
+  }
+}
+
+/* 태블릿 — 햄버거를 실시간예약 아이콘 옆으로 (2026-12-03 요청, margin-left 63%).
+   ⚠️ 768px 미만에서는 63% 면 로고(163px)와 합쳐 줄을 넘쳐 햄버거가 아래로 떨어진다 → 모바일은 105px 그대로 둔다. */
+@media screen and (min-width: 768px) and (max-width: 1024px) {
+  .header .btn_menu {
+    margin-left: 63%;
+  }
+}
+
+@keyframes rotate-move {
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@media screen and (max-width: 640px) {
+  .main-con-4 {
+    padding-bottom: 60%;
+  }
+  .main-con-4__wrap {
+    padding-bottom: 120px;
+  }
+
+  .aside_box .depth_list {
+    left: 30%;
+    transition: none;
+    padding-bottom: 20px;
+    font-size: 0;
+  }
+  .main-con-2__wrap .swiper-con-2 .swiper-slide .text-box {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 21px 0;
+    background-color: #fff;
+    text-align: center;
+  }
+}
+
+.ft_btn_reserve.on {
+  position: fixed;
+  bottom: 20px;
+  right: 7px;
+  z-index: 999;
+}
+.ft_btn_reserve.on > a > img {
+  width: 75px;
+  height: 75px;
+}
+
+@media only screen and (max-width: 1024px) {
+  .sub_cate_wrap .sub_inner {
+    padding: 0;
+    margin: 0;
+    width: auto;
+    white-space: nowrap;
+  }
+  .footer .btn__tel {
+    font-size: 20px;
+  }
+}
+
+/* ── 지도 (템플릿 추가분) ─────────────────────────────────
+   원본은 다음 「지도 퍼가기」 위젯이라 **CSS 에 높이 규칙이 없다** — 위젯이
+   인라인 `height` 를 만들어 줬기 때문이다. 위젯을 Kakao SDK 로 바꿨으므로
+   템플릿이 높이를 직접 준다. 안 주면 `#kakao-map` 이 0px 이 되어 지도도,
+   좌표가 없을 때의 placeholder 도 **아무것도 보이지 않는다.**
+
+   index(`.main-con-5__wrap > .map`)는 `position:absolute; inset:0 0 0 50%` 로
+   이미 높이를 갖는다 — 안쪽만 100% 로 채우면 된다.
+   directions(`.main-con-12 .map`)는 높이를 주는 것이 아무것도 없어 직접 잡는다
+   (원본 위젯 기본 수치 360px / 모바일 314.5px). */
+.main-con-5__wrap > .map #kakao-map,
+.main-con-12 .map #kakao-map {
+  width: 100%;
+  height: 100%;
+}
+.main-con-12 .map {
+  height: 360px;
+}
+
+@media screen and (max-width: 640px) {
+  .main-con-12 .map {
+    height: 314.5px;
+  }
+}
+
+/* ── 푸터 농어촌민박사업자 이미지 (템플릿 확장) ─────────────────────
+   customFields.footer.ruralStayMark 가 있을 때만 매퍼가 노출한다(마크업 기본 숨김).
+   `.con .left` 맨 위, 전화번호 알약 위에 독립 줄로 둔다. 정렬은 `.left` 를 따른다
+   (PC 왼쪽 / 1024px 이하 `.footer .inner { text-align:center }` 로 가운데).
+   로고(.inner > .logo)는 건드리지 않는다.
+   ⚠️ 전화번호 `.btn__tel` 은 인라인 `<a>` 에 세로 padding 15px 이라 줄 상자 밖으로 삐져나온다.
+      그만큼 아래 여백을 넉넉히 둬 알약이 이미지에 붙지 않게 한다.
+   표시마크 이미지는 세로형(마크 + 신고번호 박스)이라 폭을 고정(PC 180px / 모바일 160px)하고 높이는 비율에 맡긴다.
+   신고번호가 읽히도록 모바일에서도 160px 아래로 줄이지 않는다. 단 여러 장(최대 3장)은 한 줄에 두고, 칸이 모자라면 매퍼가 장마다 max-width 를 나눠 함께 줄인다. */
+.footer .con .ft_rural_stay_mark_wrap {
+  font-size: 0;
+  margin-bottom: 30px;
+}
+.footer .con .ft_rural_stay_mark {
+  display: inline-block;
+  vertical-align: top;
+  width: 180px;
+  height: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+@media screen and (max-width: 640px) {
+  .footer .con .ft_rural_stay_mark {
+    width: 160px;
+  }
+}
+@media screen and (max-width: 1024px) {
+  .footer .con .ft_rural_stay_mark_wrap {
+    margin-top: 24px;
+  }
+}
+
+/* ── 모바일 헤더 예약 버튼 글자 (queensbaypension 요청 2026-12-07) ─────────
+   원본 `reser.png`(34×34, 「실시간 / 예약」 두 줄 그림)를 「예약 / 하기」 글자로 바꿨다.
+   그림이 30×30 으로 놓이던 자리(`.btn_menu_reser` float:right, margin-top 20px)를 그대로 쓴다.
+   색은 그림 글자색과 같은 코랄이다(`--color-secondary`). */
+.header .btn_menu_reser a {
+  display: block;
+}
+.header .btn_menu_reser_text {
+  display: block;
+  width: 30px;
+  font-size: 11px;
+  line-height: 15px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  text-align: center;
+  color: var(--color-secondary);
+  white-space: nowrap;
+}
+
+/* ── 객실 카드 고정 배치 (객실 2개 이하, queensbaypension 요청 2026-12-07) ─────
+   js/common.js freezeRoomList 가 Swiper 를 만들지 않고 `.tpl-room-static` 을 붙인다.
+   PC(1025px 이상)는 슬라이더일 때와 같은 370px 카드를 20px 간격으로 나란히,
+   1024px 이하는 한 장씩 세로로 쌓는다(슬라이더 1장 폭 그대로). */
+.main-con-2__wrap .swiper-con-2 .swiper-container.tpl-room-static .swiper-wrapper {
+  gap: 20px;
+  transform: none !important;
+}
+@media screen and (max-width: 1024px) {
+  .main-con-2__wrap .swiper-con-2 .swiper-container.tpl-room-static .swiper-wrapper {
+    flex-direction: column;
+    align-items: center;
+  }
+}

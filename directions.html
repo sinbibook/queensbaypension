@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      html.tpl-loading body {
+        opacity: 0;
+      }
+      body {
+        opacity: 1;
+        transition: opacity 0.3s ease;
+      }
+    </style>
+    <script>
+      document.documentElement.classList.add('tpl-loading');
+      window.__tplReveal = function () {
+        document.documentElement.classList.remove('tpl-loading');
+      };
+      setTimeout(function () {
+        window.__tplReveal && window.__tplReveal();
+      }, 3000);
+    </script>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta property="og:type" content="website" />
+    <title data-page-title>제주 하이맘 키즈 가족 펜션 실버 - 오시는길</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" type="text/css" href="styles/theme.css" />
+    <link rel="stylesheet" type="text/css" href="styles/reset.css" />
+    <link rel="stylesheet" type="text/css" href="styles/style.css" />
+    <link rel="stylesheet" type="text/css" href="styles/popup.css" />
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="//cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.css"
+    />
+    <!-- Open Graph Meta Tags for Social Media -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="제주 하이맘 키즈 가족 펜션 실버 - 오시는길" />
+  <meta property="og:description" content="제주 바다 앞 제주 하이맘 키즈 실버 펜션입니다. 유아용품이 완비된 이곳에서 사랑하는 아이들과 함께 제주여행을 즐겨보세요." />
+  <meta property="og:image" content="https://bookingplay-media.s3.amazonaws.com/item_images/2026/01/29/xbBHAXI9TL1Y.jpg" />
+  <meta property="og:url" content="https://queensbaypension.com" />
+
+  <!-- Twitter Card Meta Tags -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="제주 하이맘 키즈 가족 펜션 실버 - 오시는길" />
+  <meta name="twitter:description" content="제주 바다 앞 제주 하이맘 키즈 실버 펜션입니다. 유아용품이 완비된 이곳에서 사랑하는 아이들과 함께 제주여행을 즐겨보세요." />
+  <meta name="twitter:image" content="https://bookingplay-media.s3.amazonaws.com/item_images/2026/01/29/xbBHAXI9TL1Y.jpg" />
+  <meta name="naver-site-verification" content="6bfb17bb70b500498709a95eba8b336883c1a8d8" />
+  <meta name="google-site-verification" content="Lx9tA3mS50MpA8Gj9fJ3EfmKoum5GfNI38q4JCBvGMI" />
+</head>
+
+  <body oncontextmenu="return false;" onselectstart="return false" ondragstart="return false;">
+    <!-- directions.html = 원본 `traffic.html`(오시는길).
+
+         ⚠️ **다음 「지도 퍼가기」 → Kakao SDK.** 원본은 `root_daum_roughmap` 이고
+            사이트별 `key`("y3w6")·`timestamp` 가 마크업에 박혀 있어 실을 수 없다.
+            `property.latitude` / `longitude` 로 그린다.
+         ⚠️ **원본 CSS 에는 이 지도의 높이 규칙이 없다.** 위젯이 인라인
+            `height:100%` 를 들고 있었기 때문이다. 위젯을 걷어냈으므로 템플릿이
+            높이를 직접 준다 — 안 주면 `#kakao-map` 이 0px 이 되어 지도도,
+            좌표가 없을 때의 placeholder 도 **아무것도 보이지 않는다.**
+         ⚠️ 제목은 원본이 `{숙소명}오시는 길` 로 **띄어쓰기 없이** 붙어 있다(오타).
+            `data-property-caption` 으로 한 칸 띄운다.
+         ⚠️ 주소는 `[ 도로명 주소 ]` / `[ 지번 주소 ]` 두 줄인데 백오피스는
+            `property.address` 한 줄만 준다. 있는 만큼만 넣는다. -->
+    <div class="wrapper">
+      <div id="header-wrap"></div>
+
+      <div class="container">
+        <div class="sub-visual sub06" data-directions-hero>
+          <div class="inner">
+            <div class="title" data-directions-hero-title></div>
+          </div>
+        </div>
+
+        <div class="sub-navi">
+          <ul>
+            <li><a href="./directions.html" class="on">오시는 길</a></li>
+          </ul>
+        </div>
+
+        <div class="main-con main-con-5 sub05">
+          <!-- prettier-ignore -->
+          <div class="badge">Location<span class="ico7" style="background:url('images/common/icon_castle.png') no-repeat 50%;background-size:auto 100%;"></span></div>
+          <!-- prettier-ignore -->
+          <div class="title"><span class="bold" data-property-caption="{name} 오시는 길"></span></div>
+          <div class="desc" data-directions-description></div>
+        </div>
+
+        <div class="main-con__wrap main-con-12">
+          <!-- prettier-ignore -->
+          <div class="traffic_bg" style="background:url('images/common/bg.png') no-repeat 50% 20%;background-size:cover;"></div>
+          <div class="main-con">
+            <div class="map">
+              <div id="kakao-map"></div>
+            </div>
+            <div class="label-text__wrap">
+              <div class="label-text" data-directions-address-wrap>
+                <div class="label address">Address.</div>
+                <div class="text" data-directions-address></div>
+              </div>
+              <div class="label-text" data-directions-tel-wrap>
+                <div class="label tel">Tel.</div>
+                <div class="text" data-directions-tel></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!--// container -->
+
+      <div id="footer-wrap"></div>
+    </div>
+
+    <div id="popup-container"></div>
+
+    <script src="//cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+    <script src="//cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.js"></script>
+    <script src="js/image-helpers.js"></script>
+    <script src="js/kakao-maps-sdk.js"></script>
+    <script src="js/preview-handler.js"></script>
+    <script src="js/data-mapper/core/base-mapper.js"></script>
+    <script src="js/data-mapper/pages/header-footer-mapper.js"></script>
+    <script src="js/data-mapper/pages/directions-mapper.js"></script>
+    <script src="js/header-footer-loader.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/popup.js"></script>
+  </body>
+</html>

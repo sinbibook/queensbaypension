@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      html.tpl-loading body {
+        opacity: 0;
+      }
+      body {
+        opacity: 1;
+        transition: opacity 0.3s ease;
+      }
+    </style>
+    <script>
+      document.documentElement.classList.add('tpl-loading');
+      window.__tplReveal = function () {
+        document.documentElement.classList.remove('tpl-loading');
+      };
+      setTimeout(function () {
+        window.__tplReveal && window.__tplReveal();
+      }, 3000);
+    </script>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta property="og:type" content="website" />
+    <title data-page-title>제주 하이맘 키즈 가족 펜션 실버 - 시설안내</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" type="text/css" href="styles/theme.css" />
+    <link rel="stylesheet" type="text/css" href="styles/reset.css" />
+    <link rel="stylesheet" type="text/css" href="styles/style.css" />
+    <link rel="stylesheet" type="text/css" href="styles/popup.css" />
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="//cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.css"
+    />
+    <!-- Open Graph Meta Tags for Social Media -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="제주 하이맘 키즈 가족 펜션 실버 - 시설안내" />
+  <meta property="og:description" content="제주 바다 앞 제주 하이맘 키즈 실버 펜션입니다. 유아용품이 완비된 이곳에서 사랑하는 아이들과 함께 제주여행을 즐겨보세요." />
+  <meta property="og:image" content="https://bookingplay-media.s3.amazonaws.com/item_images/2026/01/29/xbBHAXI9TL1Y.jpg" />
+  <meta property="og:url" content="https://queensbaypension.com" />
+
+  <!-- Twitter Card Meta Tags -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="제주 하이맘 키즈 가족 펜션 실버 - 시설안내" />
+  <meta name="twitter:description" content="제주 바다 앞 제주 하이맘 키즈 실버 펜션입니다. 유아용품이 완비된 이곳에서 사랑하는 아이들과 함께 제주여행을 즐겨보세요." />
+  <meta name="twitter:image" content="https://bookingplay-media.s3.amazonaws.com/item_images/2026/01/29/xbBHAXI9TL1Y.jpg" />
+  <meta name="naver-site-verification" content="6bfb17bb70b500498709a95eba8b336883c1a8d8" />
+  <meta name="google-site-verification" content="Lx9tA3mS50MpA8Gj9fJ3EfmKoum5GfNI38q4JCBvGMI" />
+</head>
+
+  <body oncontextmenu="return false;" onselectstart="return false" ondragstart="return false;">
+    <!-- facility.html = 원본 `special1~11.html`(시설 상세).
+         원본은 시설마다 한 장씩 있는 상세 페이지다. **11개를 전수 대조했고 구성이
+         한 곳도 다르지 않다** — 그래서 `facility.html?id=` 구조가 그대로 맞는다.
+
+         ⚠️ **시설 탭에는 「미리보기」 같은 고정 첫 칸이 없다.** 첫 시설이 곧 첫 칸이다.
+            그래서 `base-mapper.renderRoomTabs` 를 쓰지 않고 매퍼가 직접 만든다.
+         ⚠️ **아이콘·제목이 4주기로 돈다** — `.icon`/`.icon2~4` + `.num`/`.num2~4` +
+            `.title`/`.title2~4`. **`.num` 의 접미가 부모 `.icon` 과 같아야 한다**
+            (`.sub03-con-1 .icon2 .num2` 처럼 짝으로 쓰이는 규칙이다).
+            색은 노랑 → 코랄 → 스카이블루 → 네이비 순이다.
+         ⚠️ **백오피스에 시설별 아이콘 슬롯이 없다.** 원본은 시설마다 다른 그림
+            (`icon_1~11`)을 쓰지만 템플릿은 만들어 줄 수 없어 `icon_1~4` 를 돌려 쓴다
+            (index 의 Special Point 와 같은 판단).
+         ⚠️ 상단 `.main-con-3` 제목은 index 와 같은 **고정 문구**다. 백오피스 값이 아니다.
+         ⚠️ 원본 마크업의 `<span style="background:main_bg03.png">` 는 CSS
+            `.main-con-3 { background-image: main_bg03.png }` 와 **같은 그림 중복**이라 뺐다. -->
+    <div class="wrapper">
+      <div id="header-wrap"></div>
+
+      <div class="container">
+        <div class="sub-visual sub03" data-facility-hero>
+          <div class="inner">
+            <div class="title" data-facility-hero-title></div>
+          </div>
+        </div>
+
+        <div class="sub-navi">
+          <ul data-facility-tabs></ul>
+        </div>
+
+        <div class="main-con main-con-3 sub03">
+          <!-- prettier-ignore -->
+          <div class="badge">Special Point<span class="ico" style="background:url('images/common/icon_game.png') no-repeat 50%;background-size:auto 100%;"></span></div>
+          <!-- 고정 문구 — index 의 Special Point 와 같다. -->
+          <!-- prettier-ignore -->
+          <div class="title">우리 가족만을 위한 <span class="bold">특별한 순간</span></div>
+          <div class="main-con sub02-con-2 special_box">
+            <div class="swiper swiper__sub02 swiper-container special_box">
+              <div class="swiper-wrapper" data-facility-slides></div>
+            </div>
+            <div class="swiper-button-next"></div>
+            <div class="swiper-button-prev"></div>
+          </div>
+        </div>
+
+        <div class="main-con sub03-con-1" data-facility-summary></div>
+
+        <!-- 사진 2칸. 원본은 배너 1장 + 그리드 2칸 구성이지만 이 스킨의 상세에는
+             배너가 없고 2열 그리드 한 벌뿐이다. -->
+        <div class="main-con sub-con-img__wrap" data-facility-photos></div>
+      </div>
+      <!--// container -->
+
+      <div id="footer-wrap"></div>
+    </div>
+
+    <div id="popup-container"></div>
+
+    <script src="//cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+    <script src="//cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.js"></script>
+    <script src="js/image-helpers.js"></script>
+    <script src="js/preview-handler.js"></script>
+    <script src="js/data-mapper/core/base-mapper.js"></script>
+    <script src="js/data-mapper/pages/header-footer-mapper.js"></script>
+    <script src="js/data-mapper/pages/facility-mapper.js"></script>
+    <script src="js/header-footer-loader.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/pages/facility.js"></script>
+    <script src="js/popup.js"></script>
+  </body>
+</html>

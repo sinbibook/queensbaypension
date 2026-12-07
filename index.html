@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      html.tpl-loading body {
+        opacity: 0;
+      }
+      body {
+        opacity: 1;
+        transition: opacity 0.3s ease;
+      }
+    </style>
+    <script>
+      document.documentElement.classList.add('tpl-loading');
+      window.__tplReveal = function () {
+        document.documentElement.classList.remove('tpl-loading');
+      };
+      setTimeout(function () {
+        window.__tplReveal && window.__tplReveal();
+      }, 3000);
+    </script>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta property="og:type" content="website" />
+    <title data-page-title>제주 하이맘 키즈 가족 펜션 실버 - 홈</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" type="text/css" href="styles/theme.css" />
+    <link rel="stylesheet" type="text/css" href="styles/reset.css" />
+    <link rel="stylesheet" type="text/css" href="styles/style.css" />
+    <link rel="stylesheet" type="text/css" href="styles/popup.css" />
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="//cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.css"
+    />
+    <!-- Open Graph Meta Tags for Social Media -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="제주 하이맘 키즈 가족 펜션 실버 - 홈" />
+  <meta property="og:description" content="제주 바다 앞 제주 하이맘 키즈 실버 펜션입니다. 유아용품이 완비된 이곳에서 사랑하는 아이들과 함께 제주여행을 즐겨보세요." />
+  <meta property="og:image" content="https://bookingplay-media.s3.amazonaws.com/item_images/2026/01/29/xbBHAXI9TL1Y.jpg" />
+  <meta property="og:url" content="https://queensbaypension.com" />
+
+  <!-- Twitter Card Meta Tags -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="제주 하이맘 키즈 가족 펜션 실버 - 홈" />
+  <meta name="twitter:description" content="제주 바다 앞 제주 하이맘 키즈 실버 펜션입니다. 유아용품이 완비된 이곳에서 사랑하는 아이들과 함께 제주여행을 즐겨보세요." />
+  <meta name="twitter:image" content="https://bookingplay-media.s3.amazonaws.com/item_images/2026/01/29/xbBHAXI9TL1Y.jpg" />
+  <meta name="naver-site-verification" content="6bfb17bb70b500498709a95eba8b336883c1a8d8" />
+  <meta name="google-site-verification" content="Lx9tA3mS50MpA8Gj9fJ3EfmKoum5GfNI38q4JCBvGMI" />
+</head>
+
+  <body oncontextmenu="return false;" onselectstart="return false" ondragstart="return false;">
+    <!-- ⚠️ 이 스킨의 최상위 래퍼는 `.wrapper` / `.container` 다(`#wrap` / `#container` 가 아니다).
+         `.wrapper { overflow:hidden }` 만 CSS 규칙이 있고 `.container` 는 표식일 뿐이다.
+         `#header-wrap` / `#footer-wrap` 은 js/header-footer-loader.js 의 주입 지점이다. -->
+    <div class="wrapper">
+      <div id="header-wrap"></div>
+
+      <div class="container">
+        <!-- ── 인트로 영상 밴드 ────────────────────────────
+             원본은 히어로 **위**에 `<video autoplay muted playsinline>` 한 장을
+             통째로 얹는다. `.vimeoWrap` 에는 CSS 규칙이 하나도 없어서
+             `<video width="100%">` 가 그대로 문서 흐름에 놓이는 밴드다.
+             ⚠️ **히어로가 아니라 `signature` 블록이다** — 히어로는 아래
+                `.main-visual__wrap` 슬라이더고 이건 별개 영역이다
+                (t-template-F / KIDS1 과 같은 규약. 크롤러가 `.vimeoWrap video` 를
+                 찾아 `signature.videos` 에 넣고 `mediaType` 을 `'video'` 로 세팅한다).
+             ⚠️ `mediaType` 이 `'video'` 일 때만 노출한다(image/video 택일).
+             ⚠️ 대조 원본 queensbaypension 에는 이 밴드가 **없다** — 영상이 없는
+                숙소가 정상 상태이므로 기본은 숨김이다. -->
+        <!-- data-* : data-index-hero-video-wrap / -video (signature.videos[0], mediaType==='video') -->
+        <div class="vimeoWrap" data-index-hero-video-wrap>
+          <video
+            data-index-hero-video
+            width="100%"
+            controls
+            autoplay
+            muted
+            playsinline
+            preload="none"
+          ></video>
+        </div>
+
+        <!-- ── 히어로 ──────────────────────────────────────
+             ⚠️ **KIDS2 와 달리 문구 자리가 있다.** `.main-visual .inner` 안에
+                `.title`(영문 40px 900) + `.desc`(한글 20px)가 정중앙에 얹힌다.
+                그래서 `hero.title` / `hero.description` 을 실제로 쓴다.
+             ⚠️ 슬라이드는 `<img>` 가 아니라 **인라인 `background` 그 자체**다.
+             ⚠️ `.main-visual__wrap` 은 `padding-bottom:45%` 비율 박스다 —
+                높이를 주면 안 된다. `.main-visual` 이 그 안을 absolute 로 채운다.
+             ⚠️ 컨트롤(`.util-box`)은 **`.main-visual` 안, 슬라이더 밖**이다.
+                좌우 화살표 · 분수 페이징 · 진행바 · 정지 버튼이 한 줄로 들어간다. -->
+        <div class="main-visual__wrap visual-box">
+          <div class="main-visual">
+            <div class="swiper-container">
+              <div class="swiper-wrapper" data-index-hero-slides></div>
+            </div>
+            <div class="inner">
+              <div class="title" data-index-hero-title></div>
+              <div class="desc" data-index-hero-description></div>
+            </div>
+            <div class="util-box">
+              <div class="swiper-button-prev"></div>
+              <div class="swiper-pagination"></div>
+              <div class="swiper-progress-bar">
+                <span class="slide_progress-bar"></span>
+              </div>
+              <div class="swiper-button-next"></div>
+              <div
+                class="swiper-button-stop"
+                role="button"
+                tabindex="0"
+                aria-label="재생/정지"
+              ></div>
+            </div>
+          </div>
+        </div>
+        <!--// main-visual -->
+
+        <!-- ── About Pension ───────────────────────────────
+             `essence` 블록. 사진 1장(320px 띠) + 배지 + 2톤 제목 + 본문.
+             ⚠️ `.badge` 의 아이콘은 **`<span class="ico3">` 인라인 background** 다.
+                CSS 의 `.main-con-1 .badge::after` 규칙은 `content` 가 없어 **죽어 있다**
+                (전 섹션 공통 — 아래 각 배지도 같다. 이식하며 죽은 `::after` 8벌을 걷어냈다).
+             ⚠️ `.title` 은 2톤이다 — 앞부분 평문 + `<span class="bold">` 강조.
+                백오피스는 줄바꿈 섞인 한 덩어리로 내려주므로 **첫 줄은 평문,
+                나머지 줄은 `.bold`** 로 나눈다. 한 줄뿐이면 `.bold` 를 만들지 않는다. -->
+        <div class="main-con main-con-1">
+          <div class="img">
+            <div data-index-about-image></div>
+          </div>
+          <!-- prettier-ignore -->
+          <div class="badge">About Pension<span class="ico3" style="background:url('images/common/icon_bear.png') no-repeat 50%;background-size:auto 100%;"></span></div>
+          <div class="title" data-index-about-title></div>
+          <div class="desc" data-index-about-description></div>
+        </div>
+
+        <!-- ── Room Preview ────────────────────────────────
+             ⚠️ **블록이 없는 섹션이다.** `pages.index` 블록 5개가 이미
+                signature(영상) / hero / essence / gallery / closing 로 다 나갔고,
+                원본 문구가 「고정 문구 + 숙소명」 형태라 `data-property-caption` 으로
+                유도한다(KIDS1 과 같은 규약).
+             ⚠️ 배경은 `.main-con-2__wrap::before` 가 그린다(`main_bg01.png`, 좌측 절반).
+                원본 sky 는 인라인 `style` 을 지웠고 qb 는 남겨 뒀다 — CSS 쪽이 정본이다.
+             ⚠️ 카드는 `customFields.roomtypes[]` 에서 온다. 헤더 서브메뉴·상세와 같은 소스다.
+             ⚠️ 화살표는 `.swiper-con-2` **밖**, `.main-con-2__wrap` 직계다. -->
+        <div class="main-con-2__wrap">
+          <div class="main-con main-con-2">
+            <!-- prettier-ignore -->
+            <div class="badge">Room Preview<span class="ico4" style="background:url('images/common/icon_star.png') no-repeat 50%;background-size:auto 100%;"></span></div>
+            <!-- prettier-ignore -->
+            <div class="title" data-property-caption="우리 아이와 함께 <span class='bold'>머물 공간</span>"></div>
+            <!-- prettier-ignore -->
+            <div class="desc" data-property-caption="{name}의\n객실을 소개합니다."></div>
+            <a href="./layout-map.html" class="btn-more" data-rooms-link>VIEW MORE</a>
+          </div>
+          <!-- ⚠️ **`.button__wrap` 을 `.swiper-con-2` 안으로 넣었다(원본은 형제다).**
+               원본 마크업은 `.main-con-2__wrap > .swiper-con-2 + .button__wrap` 인데
+               CSS 는 `.main-con-2__wrap .swiper-con-2 .button__wrap` 과
+               `… .swiper-con-2 .swiper-button-*` 로 **안쪽**을 겨냥한다. 그래서 두 원본
+               모두에서 화살표 규격(슬라이더 아래 flex 한 줄 / 모바일 좌우 -40px 코랄)이
+               통째로 죽고 Swiper 기본 흰 화살표가 카드 위에 떠 있다.
+               스킨이 규격을 갖고 있으므로 마크업을 CSS 에 맞춘다
+               (헤더 `.btn-close` 와 같은 「만들어 두고 연결 안 한 것」 되살리기). -->
+          <div class="swiper-con-2">
+            <div class="swiper-container">
+              <div class="swiper-wrapper" data-index-room-list></div>
+            </div>
+            <div class="button__wrap">
+              <div class="swiper-button-prev"></div>
+              <div class="swiper-button-next"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── Special Point ───────────────────────────────
+             `closing` 블록(제목만) + `property.facilities[]`.
+             ⚠️ **4칸 고정이다.** 원본 sky 는 시설이 11개인데 index 에는 4개만 내보내고
+                5~8번째 `.item` 을 **주석 처리**해 뒀다. qb 도 4개다.
+                `.item__wrap` 이 `display:flex` 라 칸이 늘면 폭이 그만큼 쪼그라든다.
+             ⚠️ 색과 아이콘이 함께 4주기로 돈다 —
+                yellow/icon_1 → orange/icon_2 → skyblue/icon_3 → deppblue/icon_4.
+                **백오피스에 시설별 아이콘 슬롯이 없어서** 시설마다 다른 그림을 낼 수 없다.
+                원본 index 도 같은 이유로 icon_1~4 를 그대로 돌려 쓴다.
+             ⚠️ 번호(`.num`)는 01 부터 순번이다 — 시설 id 가 아니다. -->
+        <div class="main-con main-con-3 sub03">
+          <!-- prettier-ignore -->
+          <div class="badge">Special Point<span class="ico" style="background:url('images/common/icon_game.png') no-repeat 50%;background-size:auto 100%;"></span></div>
+          <div class="title" data-index-special-title></div>
+          <div class="item__wrap" data-index-special-list></div>
+        </div>
+
+        <!-- ── Landscape ───────────────────────────────────
+             `gallery` 블록. 배경(`main_bg02.png`)은 `.main-con-4__wrap` CSS 에 있다 —
+             원본 마크업의 인라인 `style` 은 같은 그림을 한 번 더 지정한 중복이라 뺐다.
+             ⚠️ `.landscape` 는 `position:absolute` 다(top:135px / 90%×90%).
+                `.main-con-4` 바깥으로 빼면 기준 박스를 잃는다.
+             ⚠️ 페이지네이션이 **progressbar** 다. 히어로의 fraction 과 다르다.
+             ⚠️ `.icon__wrap` 3장은 슬라이더 위에 뜨는 고정 장식이다
+                (`pointer-events:none` 이라 슬라이드 조작을 막지 않는다). -->
+        <div class="main-con-4__wrap">
+          <div class="main-con main-con-4">
+            <!-- prettier-ignore -->
+            <div class="badge">Landscape<span class="ico1" style="background:url('images/common/icon_moon.png') no-repeat 50%;background-size:auto 100%;"></span></div>
+            <div class="title" data-index-landscape-title></div>
+            <div class="swiper landscape">
+              <div class="swiper-container">
+                <div class="swiper-wrapper" data-index-landscape-slides></div>
+              </div>
+              <div class="icon__wrap">
+                <img src="images/common/icon_house.png" alt="" />
+                <img src="images/common/icon_car.png" alt="" />
+                <img src="images/common/icon_roket.png" alt="" />
+              </div>
+              <div class="swiper-pagination"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── Contact us ──────────────────────────────────
+             블록 없음 — `property` 에서 온다(주소 / 전화 / 예약 링크 / 좌표).
+             ⚠️ **다음 「지도 퍼가기」 → Kakao SDK.** 원본은 `root_daum_roughmap` 이고
+                사이트별 `key`("y3w6")와 `timestamp` 가 마크업에 박혀 있어 실을 수 없다.
+                `property.latitude` / `longitude` 로 그린다.
+             ⚠️ `.main-con-5__wrap > .map` 은 `position:absolute; inset:0 0 0 50%` 라
+                **오른쪽 절반을 꽉 채운다.** 높이가 부모에서 오므로 `#kakao-map` 에
+                별도 높이를 주지 않는다 — 주면 절반 밖으로 삐져나온다.
+             ⚠️ 카카오톡 상담 링크(`a.kakao`)는 두 원본 모두 **주석 처리**해 뒀다.
+                우하단 고정 `.ft_kakao`(푸터)가 같은 구실을 하므로 싣지 않는다. -->
+        <div class="main-con-5__wrap">
+          <div class="main-con main-con-5">
+            <!-- prettier-ignore -->
+            <div class="badge">Contact us<span class="ico8" style="background:url('images/common/icon_castle.png') no-repeat 50%;background-size:auto 100%;"></span></div>
+            <!-- prettier-ignore -->
+            <div class="title" data-property-caption="{name} <span class='bold'>오시는 길</span>"></div>
+            <div class="label-text__wrap">
+              <div class="label-text" data-index-address-wrap>
+                <div class="label address">Address.</div>
+                <div class="text" data-index-address></div>
+              </div>
+              <div class="label-text" data-index-tel-wrap>
+                <div class="label tel">Tel.</div>
+                <div class="text" data-index-tel></div>
+              </div>
+            </div>
+            <div class="link__wrap m_hidden">
+              <a href="#" target="_blank" class="reservation" data-booking-wrap data-booking-link>
+                <div class="eng">Reservation</div>
+                <div class="ko">실시간 예약하기</div>
+              </a>
+            </div>
+          </div>
+          <div class="map">
+            <div id="kakao-map"></div>
+          </div>
+        </div>
+      </div>
+      <!--// container -->
+
+      <div id="footer-wrap"></div>
+    </div>
+
+    <div id="popup-container"></div>
+
+    <script src="//cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+    <script src="//cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.js"></script>
+    <script src="js/image-helpers.js"></script>
+    <script src="js/kakao-maps-sdk.js"></script>
+    <script src="js/preview-handler.js"></script>
+    <script src="js/data-mapper/core/base-mapper.js"></script>
+    <script src="js/data-mapper/pages/header-footer-mapper.js"></script>
+    <script src="js/data-mapper/pages/index-mapper.js"></script>
+    <script src="js/header-footer-loader.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/pages/index.js"></script>
+    <script src="js/popup.js"></script>
+  </body>
+</html>

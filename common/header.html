@@ -1,0 +1,200 @@
+<!-- 원본 jejusky.kr 의 `.header` 마크업. (대조: queensbaypension.com — 동일)
+
+     ⚠️ **헤더는 흰 배경 고정이다 — scroll 핸들러를 만들지 말 것.**
+        `.on` 반전도, `position:fixed` 도 없다. 80px 짜리 흰 띠가 문서 맨 위에
+        놓이고 본문과 함께 스크롤돼 올라간다. KIDS2(스크롤 반전형)와 정반대다.
+
+     ⚠️ **PC 서브메뉴는 순수 CSS 다.** `.header:hover .hd_cont ul .depth1 .depth_box
+        { display:block }` — 헤더 어디에 올리든 **6개가 한꺼번에** 열리고,
+        `.hd_lnb_bg` 흰 판이 그 뒤에 깔린다. 항목별 토글이 아니다.
+        js/common.js 에 대응 핸들러가 없는 이유다.
+
+     ⚠️ **로고가 한 장이다.** KIDS2 의 「2장 겹쳐 두고 헤더 상태로 바꿔 낀다」가
+        여기엔 없다 — 백오피스 로고 슬롯 1개와 그대로 맞는다.
+        이미지 → 숙소 영문명 → placeholder 3단 폴백은 규약대로 유지한다.
+
+     ⚠️ **PC 와 모바일이 같은 `data-*` 를 쓴다.** 매퍼가 querySelectorAll 로 돌므로
+        접미 변형이 필요 없다. -->
+<header id="header" class="header">
+  <div class="hd_cont">
+    <a href="./index.html" class="logo">
+      <img src="data:," alt="" data-logo-image />
+      <span class="logo_text tpl-slot" data-property-name-en></span>
+    </a>
+
+    <!-- ── PC 상단 메뉴 ──────────────────────────────────────
+         원본 대메뉴는 ABOUT / ROOMS / SPECIAL / RESERVE / TRAVEL / LOCATION 6개다.
+         ⚠️ 한 벌짜리 `<ul>` 이다 — KIDS2 처럼 로고를 가운데 두고 좌우로 갈리지 않는다.
+            로고가 `float:left; width:240px`, `ul` 이 `float:right; width:calc(100% - 300px)`.
+         ⚠️ ABOUT 서브의 「외경보기」는 main.html 에 흡수했다(원본 about + view 합본). -->
+    <ul>
+      <li class="depth1">
+        <a href="./main.html" class="depth1_a"><span>ABOUT</span></a>
+        <ul class="depth_box">
+          <li><a href="./main.html">펜션소개</a></li>
+        </ul>
+      </li>
+      <li class="depth1">
+        <a href="./layout-map.html" class="depth1_a" data-rooms-link><span>ROOMS</span></a>
+        <!-- 「미리보기」는 layoutMap.enabled 로 켜고 끈다. 그 뒤로 객실이 붙는다. -->
+        <ul class="depth_box" data-rooms-submenu>
+          <li data-menu-id="layout-map"><a href="./layout-map.html">미리보기</a></li>
+        </ul>
+      </li>
+      <li class="depth1" data-special-menu>
+        <a href="./facility.html" class="depth1_a"><span>SPECIAL</span></a>
+        <ul class="depth_box" data-special-submenu></ul>
+      </li>
+      <li class="depth1">
+        <a href="#" class="depth1_a" target="_blank" data-booking-link><span>RESERVE</span></a>
+        <ul class="depth_box">
+          <li><a href="#" target="_blank" data-booking-link>예약하기</a></li>
+          <li><a href="./reservation.html">이용안내</a></li>
+        </ul>
+      </li>
+      <li class="depth1" data-travel-menu>
+        <a href="./nearby-attractions.html" class="depth1_a"><span>TRAVEL</span></a>
+        <ul class="depth_box">
+          <li><a href="./nearby-attractions.html">주변여행지</a></li>
+        </ul>
+      </li>
+      <li class="depth1">
+        <a href="./directions.html" class="depth1_a"><span>LOCATION</span></a>
+        <ul class="depth_box">
+          <li><a href="./directions.html">오시는길</a></li>
+        </ul>
+      </li>
+    </ul>
+
+    <!-- 네이버 · 인스타그램 버튼 (원본 jejusky 헤더에는 없다 — 템플릿 추가분).
+         예약 배지 바로 왼쪽, 80px 바 세로 가운데에 absolute 로 띄운다(style.css `.hd_social`).
+         네이버 ← homepage.socialLinks.blog / 인스타그램 ← socialLinks.instagram.
+         기본은 숨김이고 값이 있을 때만 mapSocialLinks() 가 href 를 넣고 보인다. -->
+    <div class="hd_social">
+      <a
+        href="#!"
+        class="btn_naver"
+        target="_blank"
+        rel="noopener"
+        aria-label="네이버"
+        style="display: none"
+        data-homepage-socialLinks-blog
+      >
+        <img src="./images/n_logo.png" alt="네이버" />
+      </a>
+      <a
+        href="#!"
+        class="btn_insta"
+        target="_blank"
+        rel="noopener"
+        aria-label="인스타그램"
+        style="display: none"
+        data-homepage-socialLinks-instagram
+      >
+        <img src="./images/insta_logo.png" alt="인스타그램" />
+      </a>
+    </div>
+
+    <!-- 우측 상단 예약 버튼. 배경(`icon_reservationbg.png`)이 CSS 에 박혀 있고
+         달력 아이콘만 마크업이다. 예약 URL 이 없으면 매퍼가 통째로 숨긴다. -->
+    <!-- ⚠️ **아이콘 컨테이너는 `<div>` 여야 한다.** `.reservation` 이 `display:block` 이라
+         (원본이 `display:flex` 를 선언해 놓고 뒤에서 `display:block` 으로 덮는다)
+         아이콘이 블록이어야 글씨가 **그 아래 줄**로 내려간다.
+         `<span>` 으로 바꾸면 인라인이 되어 아이콘과 「예약하기」가 **옆으로 붙는다.** -->
+    <a href="#" target="_blank" class="reservation" data-booking-wrap data-booking-link>
+      <div class="icon"><img src="./images/common/icon_calendar.png" alt="" /></div>
+      예약하기
+    </a>
+
+    <!-- ⚠️ 죽은 요소가 아니다 — `.header:hover` 로 뜨는 드롭다운 배경판이다.
+         `.hd_cont` 안쪽 맨 끝에 와야 메뉴 뒤(z-index:98)로 깔린다. -->
+    <div class="hd_lnb_bg"></div>
+  </div>
+
+  <!-- ── 모바일 사이드 메뉴 (1024px 이하) ────────────────────
+       ⚠️ 클래스 이름이 `aisde_inner` 다 — 원본 오타지만 CSS 도 같은 철자라
+          **고치면 스타일이 통째로 빠진다.** 그대로 둔다.
+       ⚠️ `.aside_box` 안은 `<li>` 구조가 아니다. `.depth1`(제목 div) +
+          `.depth_list`(항목 ul)를 번갈아 늘어놓은 평면 구조이고, 제목을 누르면
+          `.depth_list.on` 으로 열린다(js/common.js). -->
+  <div class="aside">
+    <div class="aisde_inner">
+      <a href="./index.html" class="logo">
+        <img src="data:," alt="" data-logo-image />
+        <span class="logo_text tpl-slot" data-property-name-en></span>
+      </a>
+      <!-- 네이버 · 인스타그램 버튼 (모바일). 로고와 햄버거 사이 빈칸에서 햄버거 바로 왼쪽에
+           absolute 로 붙인다 — 햄버거·실시간예약 아이콘 자리는 그대로다(style.css `.m_social`). -->
+      <div class="m_social">
+        <a
+          href="#!"
+          class="btn_naver"
+          target="_blank"
+          rel="noopener"
+          aria-label="네이버"
+          style="display: none"
+          data-homepage-socialLinks-blog
+        >
+          <img src="./images/n_logo.png" alt="네이버" />
+        </a>
+        <a
+          href="#!"
+          class="btn_insta"
+          target="_blank"
+          rel="noopener"
+          aria-label="인스타그램"
+          style="display: none"
+          data-homepage-socialLinks-instagram
+        >
+          <img src="./images/insta_logo.png" alt="인스타그램" />
+        </a>
+      </div>
+      <div class="btn_menu" role="button" tabindex="0" aria-label="메뉴 열기"></div>
+      <!-- 모바일 헤더의 예약 버튼. 예약 URL 이 없으면 매퍼가 숨긴다.
+           ⚠️ 원본 `reser.png` 는 「실시간 예약」 글자가 박힌 그림이라 문구를 바꿀 수 없다.
+              「예약하기」로 바꿔 달라는 요청(2026-12-07, queensbaypension)으로 글자로 세운다.
+              색은 그림과 같은 코랄(`--color-secondary` #ff7162) — style.css `.btn_menu_reser_text`. -->
+      <div class="btn_menu_reser" data-booking-wrap>
+        <a href="#" class="on" target="_blank" data-booking-link aria-label="예약하기">
+          <span class="btn_menu_reser_text">예약<br />하기</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="aside_box">
+      <!-- ⚠️ 템플릿 추가분. 원본 `script.js` 에 `.aside .btn-close` 핸들러가 있고
+           CSS 규칙도 3벌이나 있는데 **마크업만 없어서** 모바일 메뉴를 한 번 열면
+           닫을 수가 없다. 원본이 만들어 두고 넣지 않은 버튼을 되살린 것이다. -->
+      <div class="btn-close" role="button" tabindex="0" aria-label="메뉴 닫기"></div>
+
+      <div class="depth1">ABOUT</div>
+      <ul class="depth_list">
+        <li><a href="./main.html">펜션소개</a></li>
+      </ul>
+
+      <div class="depth1">ROOMS</div>
+      <ul class="depth_list" data-rooms-submenu>
+        <li data-menu-id="layout-map"><a href="./layout-map.html">미리보기</a></li>
+      </ul>
+
+      <div class="depth1" data-special-menu>SPECIAL</div>
+      <ul class="depth_list" data-special-submenu></ul>
+
+      <div class="depth1">RESERVE</div>
+      <ul class="depth_list">
+        <li><a href="#" target="_blank" data-booking-link>예약하기</a></li>
+        <li><a href="./reservation.html">이용안내</a></li>
+      </ul>
+
+      <div class="depth1" data-travel-menu>TRAVEL</div>
+      <ul class="depth_list">
+        <li><a href="./nearby-attractions.html">주변여행지</a></li>
+      </ul>
+
+      <div class="depth1">LOCATION</div>
+      <ul class="depth_list">
+        <li><a href="./directions.html">오시는길</a></li>
+      </ul>
+    </div>
+  </div>
+</header>

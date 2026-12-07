@@ -1,0 +1,141 @@
+<!-- 원본 jejusky.kr 의 `.footer` 마크업. (대조: queensbaypension.com)
+
+     ⚠️ **두 원본이 여기서 가장 많이 갈린다.** 스킨이 아니라 업체별 손질이다 —
+        | | sky | qb |
+        | --- | --- | --- |
+        | 로고 | `<img>` (그리고 `<p class="en">` 은 주석) | `<img>` 를 주석 처리하고 `<p class="en">` 만 |
+        | 전화 | `.left` **안**에 `.btn__tel` | `.left` **밖** 형제 + `.m_hidden` |
+        | 사업자 정보 | `대표자 : … ｜ 사업자번호 : …` 를 **한 `<span>`** 에 | `<span>` 3개 + `.bullet` 2개 |
+        | 농어촌민박 배지 | `<li class="nong">` 있음 | 없음 |
+        | 상담하기 | 없음 | `#talk_custom_button` (인라인 style) |
+        슬롯을 하나씩 켜고 끌 수 있어야 하므로 **잘게 쪼갠 qb 쪽**을 골격으로 삼고,
+        로고는 이미지 → 영문 숙소명 3단 폴백(템플릿 규약)으로 통일했다.
+
+     ⚠️ **`<li class="nong">`(농어촌민박 배지)는 원본 마크업 그대로 싣지 않는다.** `<ul>` 밖에
+        놓인 잘못된 마크업이고 대응 CSS(`.footer .con .nong` 2규칙)도 함께 걷어냈다.
+        대신 백오피스 슬롯(customFields.footer.ruralStayMark)으로 받는 농어촌민박사업자
+        이미지 줄을 `.left` 맨 위(전화번호 위)에 둔다.
+
+     ⚠️ **전화 아이콘이 두 번 그려진다 — 하나만 남겼다.** 원본은
+        `.footer .btn__tel { background-image: icon_call.png; background-position: 35px center }`
+        로 CSS 가 이미 아이콘을 그리는데, 마크업에서 `<span style="background:url(icon_call.png)">`
+        로 **한 장을 더** 겹친다(그 span 의 CSS 에는 background 가 없다 — 인라인이 전부다).
+        위치가 35px / 28px 로 어긋나 두 개가 반쯤 포개진다. 인라인 span 을 걷어내고
+        CSS 쪽만 남겼다. 쓰이지 않게 된 `.footer .btn__tel span` 규칙도 제거했다. -->
+<div class="footer">
+  <div class="inner">
+    <!-- ⚠️ 원본 `<a>` 에는 class 가 없어서 `.footer .logo`(Recipekorea / #999) 규칙이
+         **두 원본 모두에서 죽어 있다.** 텍스트 폴백이 그 서체를 받아야 하므로
+         스킨이 만들어 둔 클래스를 되살렸다. -->
+    <a href="./index.html" class="logo">
+      <img src="data:," alt="" data-logo-image />
+      <p class="en" data-footer-property-name></p>
+    </a>
+
+    <div class="con">
+      <div class="left">
+        <!-- data-* 속성 : data-footer-rural-stay-mark-wrap (customFields.footer.ruralStayMarks 또는 기존 ruralStayMark 가 있을 때만 노출, 기본 숨김)
+             data-footer-rural-stay-mark : 농어촌민박사업자 이미지 (표시마크 + 신고번호, alt = description)
+             전화번호 위 독립 줄. 정렬은 `.left` 를 따른다(PC 왼쪽 / 1024px 이하 가운데). -->
+        <div class="ft_rural_stay_mark_wrap" data-footer-rural-stay-mark-wrap style="display: none">
+          <img
+            class="ft_rural_stay_mark"
+            src="data:,"
+            alt="농어촌민박사업자"
+            data-footer-rural-stay-mark
+          />
+          <img
+            class="ft_rural_stay_mark"
+            src="data:,"
+            alt="농어촌민박사업자"
+            data-footer-rural-stay-mark
+          />
+          <img
+            class="ft_rural_stay_mark"
+            src="data:,"
+            alt="농어촌민박사업자"
+            data-footer-rural-stay-mark
+          />
+        </div>
+
+        <!-- ⚠️ 원본은 `href="#!"` 로 링크가 죽어 있고 번호는 글자로 박혀 있다.
+             모바일에서 바로 걸 수 있게 `tel:` 링크로 만든다.
+             ⚠️ 번호가 2개(현장 관리인 / 예약문의)로 올 수 있어 매퍼가 `<br>` 로 잇는다.
+             번호가 하나도 없으면 `<a>` 째 숨긴다 — 빨간 알약만 남는다. -->
+        <a href="#" class="btn__tel" data-footer-phone-wrap data-footer-phone-link>
+          <span data-footer-phone></span>
+        </a>
+
+        <div class="link__wrap">
+          <a
+            href="http://design.trip11.net/privacy/privacy_policy.html"
+            target="_blank"
+            rel="noopener"
+          >
+            개인정보 처리방침
+          </a>
+          <!-- ⚠️ ybsId 는 URL 쿼리에 그대로 붙는 값이라 토큰 형태만 통과시킨다.
+               `if (!ybsId)` 만으로는 못 막는다 — "YBS ID" 같은 안내 문구도 truthy 라
+               `?ypIdx=YBS ID` 가 만들어진다. 값이 없으면 구분선까지 함께 숨긴다. -->
+          <div class="bullet" data-calendar-wrap style="display: none"></div>
+          <a href="#" target="_blank" rel="noopener noreferrer" data-calendar-wrap data-calendar-link style="display: none">실시간 달력</a>
+          <div class="bullet" data-ybs-wrap></div>
+          <a href="#" target="_blank" rel="noopener" data-ybs-wrap data-ybs-button>야놀자 YBS</a>
+        </div>
+
+        <!-- ⚠️ 640px 이하에서 `.text` 가 `flex-direction:column` 이 되고
+             `.text .bullet { display:none }` 이라 구분선이 자동으로 사라진다.
+             줄바꿈용 `<br>` 을 넣으면 안 된다 — PC 에서 줄이 깨진다. -->
+        <div class="text">
+          <span data-footer-address-wrap>
+            주소 :
+            <span data-footer-address></span>
+          </span>
+          <div class="bullet" data-footer-representative-wrap></div>
+          <span data-footer-representative-wrap>
+            대표자 :
+            <span data-footer-representative></span>
+          </span>
+          <div class="bullet" data-footer-business-number-wrap></div>
+          <span data-footer-business-number-wrap>
+            사업자번호 :
+            <span data-footer-business-number></span>
+          </span>
+        </div>
+
+        <div class="copy">
+          <a href="http://trip11.kr/" target="_blank" rel="noopener" data-copyright="Copyright © {provider}. ALL RIGHTS RESERVED.">
+            Copyright © (주)트립일레븐. ALL RIGHTS RESERVED.
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 모바일 전용 실시간예약 알약. `.for_m` 이라 PC 에서는 뜨지 않는다.
+     ⚠️ **상담하기와 아이콘이 다르다.** 원본은 파일명이 둘 다 `talk.png` 라 헷갈리는데
+        출처가 다르다 — 예약하기는 사이트 로컬(빨강 232,92,92), 상담하기는
+        bookingplay 외부(파랑 120,192,247). 같은 이미지를 쓰면 모바일에서
+        **예약 버튼이 두 개 뜬 것처럼 보인다.** 상담 쪽은 `consult.png` 로 따로 뒀다. -->
+<div class="ft_btn_reserve for_m on" data-booking-wrap>
+  <a title="실시간예약창" href="#" target="_blank" data-booking-link>
+    <img src="./images/common/talk.png" alt="실시간 예약창" />
+  </a>
+</div>
+
+<!-- 상담하기. partnerType === 'distributor_a' 이고 tripPropertyId 가 있을 때만 뜬다.
+     ⚠️ **`.ft_kakao` 는 이 스킨이 직접 가진 슬롯이다** — CSS 규칙 4벌(1024px 이하)이
+        있는데 두 원본 다 마크업을 넣지 않아 죽어 있었다. qb 는 대신
+        `#talk_custom_button` 에 인라인 `position:fixed` 를 박아 쓴다.
+        스킨이 규격을 이미 갖고 있으므로 인라인 쪽을 버리고 `.ft_kakao` 를 되살린다.
+     ⚠️ KIDS2 와 달리 **`data-consult` 루트 속성이 필요 없다.** 모바일에서 예약
+        알약(`bottom:20px`, 75px 높이)과 상담(`bottom:125px`)이 겹치지 않고,
+        PC 에서는 예약이 `.for_m` 으로 숨어 서로 간섭하지 않는다.
+     ⚠️ CSS 의 `.ft_kakao.on { bottom:100px }` 은 `.on` 을 붙이는 코드가 원본에
+        없어 죽어 있다. 자리만 남겨 두고 쓰지 않는다. -->
+<div class="ft_kakao" data-consult-wrap>
+  <a title="상담하기" href="#" target="_blank" rel="noopener" data-consult-button>
+    <img src="./images/common/consult.png" alt="상담하기" />
+  </a>
+</div>

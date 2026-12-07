@@ -1,0 +1,142 @@
+@charset "UTF-8";
+
+/* Reset CSS — t-template-KIDS3
+ * 원본: jejusky.kr (정본) / 동일 계열 대조: queensbaypension.com
+ *
+ * 두 원본의 `reset.css` 는 **빈 줄 하나 차이**로 같고, `script.js` 도 들여쓰기만
+ * 다르다. 같은 트립일레븐 스킨의 두 인스턴스다. 확인함 2026-09-16.
+ *
+ * ── 웹폰트 ──────────────────────────────────────────────
+ * 원본은 `fonts.gstatic.com/ea/notosanskr/v2/` 로 Noto Sans KR 4종(400·500·700·900)을
+ * `@font-face` 로 싣는데 그 엔드포인트는 **전부 404 다**(구버전 조기 한글 서비스 종료).
+ * 확인함 2026-09-16. 그런데 원본은 바로 아래에서 CSS2 `@import` 로 Noto Sans KR 을
+ * **다시 부른다** — 즉 죽은 `@font-face` 4벌은 처음부터 무의미했고, 실제 렌더는
+ * `@import` 쪽이 해 왔다. 죽은 4벌을 걷어내고 `@import` 만 남긴다.
+ *
+ * ⚠️ **`M PLUS Rounded 1c` 에는 한글 글리프가 없다.** 일본어(가나·한자)+라틴 서체다.
+ *    그래서 `body` 의 서체 스택이 실제로 갈라진다 —
+ *      영문·숫자 → M PLUS Rounded 1c (스킨의 둥근 인상. `01 02 03` 번호 배지가 이것이다)
+ *      한글      → 폴백 Pretendard
+ *    이건 원본이 의도한 렌더 결과이므로 **스택 순서를 바꾸지 않는다.**
+ *
+ * ⚠️ 원본은 Pretendard 를 **Regular(400) 한 벌만** 싣는데 `style.css` 는
+ *    `font-weight: 500 / 700 / 900` 을 쓴다 — 한글이 전부 브라우저 **합성 볼드**로
+ *    나온다(획이 뭉갠다). 실제 굵기 9종을 싣는다. 같은 CDN·같은 파일명 체계라
+ *    원본이 쓰던 400 은 그대로 유지되고, 나머지 굵기만 진짜 글리프로 바뀐다.
+ * ------------------------------------------------------ */
+@import url('https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100..900&display=swap');
+
+@font-face {
+  font-family: 'Pretendard';
+  src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/noonfonts_2107@1.1/Pretendard-Thin.woff')
+    format('woff');
+  font-weight: 100;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Pretendard';
+  src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/noonfonts_2107@1.1/Pretendard-ExtraLight.woff')
+    format('woff');
+  font-weight: 200;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Pretendard';
+  src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/noonfonts_2107@1.1/Pretendard-Light.woff')
+    format('woff');
+  font-weight: 300;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Pretendard';
+  src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/noonfonts_2107@1.1/Pretendard-Regular.woff')
+    format('woff');
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Pretendard';
+  src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/noonfonts_2107@1.1/Pretendard-Medium.woff')
+    format('woff');
+  font-weight: 500;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Pretendard';
+  src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/noonfonts_2107@1.1/Pretendard-SemiBold.woff')
+    format('woff');
+  font-weight: 600;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Pretendard';
+  src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/noonfonts_2107@1.1/Pretendard-Bold.woff')
+    format('woff');
+  font-weight: 700;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Pretendard';
+  src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/noonfonts_2107@1.1/Pretendard-ExtraBold.woff')
+    format('woff');
+  font-weight: 800;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Pretendard';
+  src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/noonfonts_2107@1.1/Pretendard-Black.woff')
+    format('woff');
+  font-weight: 900;
+  font-style: normal;
+}
+
+/* 로고·영문 라벨 전용 (원본이 `.header .logo` 등 5곳에서 쓴다).
+   ⚠️ 이름과 달리 **한글 서체**다 — 로고 텍스트 폴백이 한글 숙소명일 수 있어 필요하다. */
+@font-face {
+  font-family: 'Recipekorea';
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/Recipekorea.woff')
+    format('woff');
+  font-weight: normal;
+  font-style: normal;
+}
+
+/* ── 초기화 ──────────────────────────────────────────────
+ * 원본 `reset.css` 는 아래 두 규칙이 전부다. 나머지 전역 초기화
+ * (`* { box-sizing: border-box }` · `img` · `a` · `html, body`)는 원본이
+ * **`style.css` 맨 위**에 둔다. 이식할 때도 그 자리에 그대로 둔다 —
+ * 여기로 끌어오면 두 파일의 로드 순서에 따라 우선순위가 바뀐다.
+ * ------------------------------------------------------ */
+div,
+ul,
+ol,
+li,
+dl,
+dt,
+dd,
+form,
+fieldset,
+input,
+textarea,
+button,
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+blockquote,
+iframe,
+th,
+td {
+  margin: 0;
+  padding: 0;
+  -webkit-text-size-adjust: none;
+}
+
+ol,
+ul,
+li {
+  list-style: none;
+}
